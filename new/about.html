@@ -1,0 +1,1282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>About — Onyinyechi Alikor</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800;900&family=Manrope:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Inter Tight"', 'Helvetica Neue', 'Arial', 'sans-serif'],
+            sans: ['Manrope', 'system-ui', 'sans-serif'],
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            cobalt: { 200: '#c3ccff', 300: '#8ea0ff', 400: '#6b80ff', 500: '#4a63f0', 600: '#2f47d6', 700: '#2236b0' },
+            tang: '#ff7a45',
+          },
+          animation: {
+            float: 'float 6.4s ease-in-out infinite',
+            drift: 'drift 11s ease-in-out infinite',
+            caret: 'caret 1s steps(1) infinite',
+            eq: 'eq .9s ease-in-out infinite',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b0a0f;
+      --panel: rgba(22, 21, 30, .78);
+      --ink: #f4f3f7;
+      --muted: rgba(244, 243, 247, .66);
+      --line: rgba(255, 255, 255, .09);
+      --dot: rgba(255, 255, 255, .11);
+      --soft: rgba(255, 255, 255, .07);
+      --name-a: #f6f6f8;
+      --name-b: #cfcfd6;
+      --bg2: #121118;
+      --surface: rgba(255, 255, 255, .03);
+      --border: var(--line);
+      --text: var(--ink);
+      --subtle: rgba(244, 243, 247, .42);
+    }
+    html.light {
+      --bg: #f3f1ec;
+      --panel: rgba(255, 255, 255, .82);
+      --ink: #15141a;
+      --muted: rgba(21, 20, 26, .62);
+      --line: rgba(0, 0, 0, .09);
+      --dot: rgba(0, 0, 0, .13);
+      --soft: rgba(0, 0, 0, .05);
+      --name-a: #1d1c24;
+      --name-b: #3a3946;
+      --bg2: #ffffff;
+      --surface: #ffffff;
+      --subtle: rgba(21, 20, 26, .62);
+    }
+
+    body { background: var(--bg); color: var(--ink); transition: background .4s ease, color .4s ease; }
+
+    /* Film grain over the whole page */
+    .grain::after {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: .06;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Design-tool canvas: dot grid that fades out toward the edges */
+    .canvas {
+      background-image: radial-gradient(var(--dot) 1.1px, transparent 1.3px);
+      background-size: 24px 24px;
+      -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 35%, transparent 100%);
+              mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 35%, transparent 100%);
+    }
+
+    /* Giant name: speckled white first name, speckled cobalt surname */
+    .speckle {
+      --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .45 0 0 0 0 .5 0 0 0 .9 -.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .name-sans { background-image: var(--noise), linear-gradient(180deg, var(--name-a), var(--name-b)); }
+    .name-accent { background-image: var(--noise), linear-gradient(180deg, #a9b6ff 0%, #4a63f0 70%, #2f47d6 100%); }
+
+    .handle { position: absolute; width: 9px; height: 9px; background: var(--bg); border: 1.5px solid #6b80ff; }
+
+    @keyframes float   { 0%,100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -10px); } }
+    @keyframes rise    { from { transform: translateY(105%); } to { transform: translateY(0); } }
+    @keyframes fadeUp  { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+    @keyframes fadeLeft{ from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+    @keyframes frameIn { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+    @keyframes drift   { 0%,100% { transform: translate(0,0); } 25% { transform: translate(70px,-26px); } 50% { transform: translate(38px,44px); } 75% { transform: translate(-18px,16px); } }
+    @keyframes caret   { 50% { opacity: 0; } }
+    @keyframes eq      { 0%,100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+
+    .line-mask > span { display: inline-block; transform: translateY(105%); animation: rise 1s cubic-bezier(.2,.8,.2,1) forwards; }
+    .intro { opacity: 0; animation: fadeUp .9s cubic-bezier(.2,.7,.2,1) forwards; }
+    .intro-right { opacity: 0; animation: fadeLeft .9s cubic-bezier(.2,.7,.2,1) forwards; }
+    .frame-in { opacity: 0; animation: frameIn .7s 1s cubic-bezier(.2,.7,.2,1) forwards; }
+    .eq-bar { transform-origin: bottom; }
+    .paused .eq-bar { animation-play-state: paused; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
+    }
+    /* ══════════ SECTIONS (ported from main index.html) ══════════ */
+    html { scroll-behavior: smooth; }
+    section[id] { scroll-margin-top: 84px; }
+    /* ---- Scrollbar ---- */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: #6366f1; border-radius: 4px; }
+
+    /* ---- Glass ---- */
+    .glass {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+    }
+
+    /* ---- Gradient text ---- */
+    .grad {
+      background: linear-gradient(135deg, #6366f1 0%, #a78bfa 50%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ---- Section divider (kept for light-mode only now) ---- */
+    .s-div { display: none; }
+
+    /* ---- Section gradient-mesh backgrounds ---- */
+
+    /* About */
+    #about {
+      background:
+        radial-gradient(ellipse 55% 65% at 108% 20%, rgba(99,102,241,0.05) 0%, transparent 55%),
+        radial-gradient(ellipse 40% 42% at -8% 85%, rgba(167,139,250,0.03) 0%, transparent 50%),
+        var(--bg);
+    }
+    /* Projects */
+    #projects {
+      background:
+        radial-gradient(ellipse 52% 58% at -6% 72%, rgba(99,102,241,0.06) 0%, transparent 55%),
+        radial-gradient(ellipse 48% 42% at 105% 12%, rgba(167,139,250,0.04) 0%, transparent 50%),
+        var(--bg2);
+    }
+    /* Process */
+    #process {
+      background:
+        radial-gradient(ellipse 72% 52% at 50% 115%, rgba(99,102,241,0.05) 0%, transparent 58%),
+        radial-gradient(ellipse 36% 30% at 88% 4%, rgba(56,189,248,0.03) 0%, transparent 48%),
+        var(--bg);
+    }
+    /* Experience */
+    #experience {
+      background:
+        radial-gradient(ellipse 48% 50% at -4% 52%, rgba(167,139,250,0.04) 0%, transparent 55%),
+        radial-gradient(ellipse 42% 36% at 102% 24%, rgba(99,102,241,0.03) 0%, transparent 50%),
+        var(--bg);
+    }
+    /* Contact */
+    #contact {
+      background:
+        radial-gradient(ellipse 82% 72% at 50% 118%, rgba(99,102,241,0.07) 0%, transparent 62%),
+        radial-gradient(ellipse 48% 48% at 6% 4%, rgba(167,139,250,0.05) 0%, transparent 55%),
+        radial-gradient(ellipse 46% 42% at 94% 6%, rgba(56,189,248,0.04) 0%, transparent 52%),
+        var(--bg2);
+    }
+    /* ---- Hero CTA buttons ---- */
+    .btn-p {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 24px; background: #6366f1; color: #fff;
+      border-radius: 10px; font-size: .9375rem; font-weight: 500;
+      text-decoration: none; border: 1px solid transparent;
+      transition: all .22s ease; white-space: nowrap;
+    }
+    .btn-p:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(99,102,241,.38); background: #4f46e5; }
+    .btn-s {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 24px; background: transparent; color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px;
+      font-size: .9375rem; font-weight: 500; text-decoration: none;
+      transition: all .22s ease; white-space: nowrap;
+    }
+    .btn-s:hover { border-color: var(--muted); background: var(--surface); transform: translateY(-2px); }
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.in { opacity: 1; transform: none; }
+    .reveal.d1x { transition-delay: .1s; }
+    .reveal.d2x { transition-delay: .2s; }
+    .reveal.d3x { transition-delay: .3s; }
+    /* ---- Skill tag hover ---- */
+    .stag {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      transition: all .25s;
+      cursor: default;
+    }
+    .stag:hover { border-color: #6366f1; color: #a78bfa; transform: translateY(-2px); background: rgba(99,102,241,.1); }
+
+    /* ---- Project card ---- */
+    .pcard { transition: border-color .35s, box-shadow .35s; }
+    .pcard:hover { border-color: rgba(99,102,241,.4) !important; box-shadow: 0 24px 64px rgba(99,102,241,.08); }
+    .pcard .pimg { transition: transform .5s ease; }
+    .pcard:hover .pimg { transform: scale(1.04); }
+    .pcard .pover { opacity: 0; transition: opacity .3s; }
+    .pcard:hover .pover { opacity: 1; }
+
+    /* ---- Process step ---- */
+    .pstep .icon-box { transition: transform .3s, background .3s, border-color .3s; }
+    .pstep:hover .icon-box { transform: scale(1.12); }
+
+    /* ---- Testimonial card ---- */
+    .tcard { transition: transform .3s, box-shadow .3s; }
+    .tcard:hover { transform: translateY(-6px); box-shadow: 0 24px 48px rgba(99,102,241,.12); }
+
+    /* ---- Btn ripple ---- */
+    .ripple { position: relative; overflow: hidden; }
+    .ripple::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(255,255,255,0);
+      transition: background .3s;
+      pointer-events: none;
+    }
+    .ripple:hover::after { background: rgba(255,255,255,.06); }
+
+    /* ---- Timeline ---- */
+    .tline-dot { width: 12px; height: 12px; border-radius: 50%; background: #6366f1; position: absolute; left: -6px; top: 6px; }
+    .tline-item { padding-left: 24px; border-left: 1px solid var(--border); position: relative; padding-bottom: 32px; }
+    .tline-item:last-child { padding-bottom: 0; border-left-color: transparent; }
+
+    /* ---- Gradient border card ---- */
+    .gborder {
+      position: relative;
+      border-radius: 24px;
+      isolation: isolate;
+    }
+    .gborder::before {
+      content: '';
+      position: absolute; inset: -1px;
+      background: linear-gradient(135deg,#6366f1,#a78bfa,#38bdf8);
+      border-radius: 25px;
+      z-index: -1;
+      opacity: 0;
+      transition: opacity .35s;
+    }
+    .gborder:hover::before { opacity: .5; }
+
+    /* ---- Grid dot bg ---- */
+    .dotgrid {
+      background-image: radial-gradient(circle, rgba(99,102,241,.13) 1px, transparent 1px);
+      background-size: 38px 38px;
+    }
+
+    /* ---- Input focus ---- */
+    input:focus, textarea:focus { outline: none; border-color: rgba(99,102,241,.6) !important; }
+    /* ---- Counter chips ---- */
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      text-align: center;
+    }
+
+    /* ---- Scrolling badge strip ---- */
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .marquee-inner { display: flex; animation: marquee 20s linear infinite; width: max-content; }
+    .marquee-inner:hover { animation-play-state: paused; }
+
+
+    /* Glass cards → solid white with shadow */
+    html.light .glass {
+      background: rgba(255,255,255,0.98);
+      border-color: rgba(15,23,42,0.07);
+      box-shadow: 0 1px 4px rgba(15,23,42,0.06), 0 0 0 1px rgba(15,23,42,0.04);
+    }
+
+    /* Nav scroll */
+    html.light .nav-scroll { background: rgba(255,255,255,0.96) !important; border-color:rgba(15,23,42,0.08) !important; }
+
+    /* Skills tags */
+    html.light .stag { color: #374151; background: rgba(255,255,255,0.95); border-color: rgba(15,23,42,0.09); }
+    html.light .stag:hover { color: #6366f1; }
+
+    /* Dot grid lighter in light mode */
+    html.light .dotgrid {
+      background-image: radial-gradient(circle, rgba(99,102,241,0.07) 1px, transparent 1px);
+    }
+
+    /* Hero background: lighter in light mode */
+    html.light .h-blob { opacity: .45; }
+    html.light .h-l1 { opacity: .5; }
+    html.light .h-l2 { opacity: .5; }
+    html.light .h-l3 { opacity: .4; }
+    html.light .h-vignette { background: radial-gradient(ellipse 110% 110% at 50% 50%, transparent 50%, rgba(238,241,246,.85) 100%); }
+
+    /* Process steps */
+    html.light .ps-line-col::before { background: linear-gradient(to bottom, #6366f1 0%, rgba(99,102,241,.25) 100%); }
+    html.light .ps-img-wrap { background: rgba(15,23,42,0.04); }
+
+    /* Modal */
+    html.light .modal-box { background: #ffffff; box-shadow: 0 24px 80px rgba(15,23,42,0.18); }
+    html.light .modal-bg  { background: rgba(15,23,42,0.55); }
+
+    /* Testimonial cards + experience */
+    html.light .tcard { background: #ffffff; }
+
+
+    /* Light mode: same gradient mesh at lower opacity, clean white/gray base */
+    html.light #about {
+      background:
+        radial-gradient(ellipse 55% 65% at 108% 20%, rgba(99,102,241,0.04) 0%, transparent 55%),
+        radial-gradient(ellipse 40% 42% at -8% 85%, rgba(167,139,250,0.03) 0%, transparent 50%),
+        var(--bg);
+    }
+    html.light #projects {
+      background:
+        radial-gradient(ellipse 52% 58% at -6% 72%, rgba(99,102,241,0.05) 0%, transparent 55%),
+        radial-gradient(ellipse 48% 42% at 105% 12%, rgba(167,139,250,0.04) 0%, transparent 50%),
+        var(--bg2);
+    }
+    html.light #process {
+      background:
+        radial-gradient(ellipse 72% 52% at 50% 115%, rgba(99,102,241,0.05) 0%, transparent 58%),
+        radial-gradient(ellipse 36% 30% at 88% 4%, rgba(56,189,248,0.03) 0%, transparent 48%),
+        var(--bg);
+    }
+    html.light #experience {
+      background:
+        radial-gradient(ellipse 48% 50% at -4% 52%, rgba(167,139,250,0.04) 0%, transparent 55%),
+        radial-gradient(ellipse 42% 36% at 102% 24%, rgba(99,102,241,0.03) 0%, transparent 50%),
+        var(--bg);
+    }
+    html.light #contact {
+      background:
+        radial-gradient(ellipse 82% 72% at 50% 118%, rgba(99,102,241,0.07) 0%, transparent 62%),
+        radial-gradient(ellipse 48% 48% at 6% 4%, rgba(167,139,250,0.05) 0%, transparent 55%),
+        radial-gradient(ellipse 46% 42% at 94% 6%, rgba(56,189,248,0.04) 0%, transparent 52%),
+        var(--bg2);
+    }
+
+    /* ── Contact cards in light mode ── */
+    html.light #contact .glass {
+      background: #ffffff;
+      border-color: rgba(15,23,42,0.08);
+      box-shadow: none;
+    }
+    html.light #contact .glass:hover {
+      box-shadow: none;
+    }
+    /* Behance icon + LinkedIn: keep readable on white cards */
+    html.light .behance-icon { color: #2563eb; }
+    html.light #contact .glass .w-11 { background: rgba(99,102,241,0.1) !important; }
+    html.light #contact [href*="linkedin"] .w-11 { background: rgba(37,99,235,0.1) !important; }
+    html.light #contact [href*="behance"] .w-11 { background: rgba(37,99,235,0.1) !important; }
+    html.light #contact [href*="mailto"] .w-11 { background: rgba(99,102,241,0.1) !important; }
+    /* Resume CTA card in light mode */
+    html.light .resume-cta-card {
+      background: linear-gradient(135deg, #6366f1 0%, #818cf8 100%) !important;
+      border-color: transparent !important;
+      box-shadow: 0 4px 18px rgba(99,102,241,0.3) !important;
+    }
+    /* ── Process vertical track: invisible white stripe → visible on light ── */
+    html.light .ps-line-track { background: rgba(99,102,241,.12); }
+    /* Inactive steps less harsh — .28 is unreadable on light grey bg ── */
+    html.light .ps-step:not(.ps-active) { opacity: .45; }
+
+    /* Light mode: Tailwind's pale 300/400 accent shades are made for dark backgrounds, so use deeper ones */
+    html.light .text-indigo-300, html.light .text-indigo-400,
+    html.light .hover\:text-indigo-400:hover, html.light .group:hover .group-hover\:text-indigo-400 { color: #3b3fc4; }
+    html.light .text-purple-300, html.light .text-purple-400 { color: #7e22ce; }
+    html.light .text-blue-300, html.light .text-blue-400,
+    html.light .group:hover .group-hover\:text-blue-300, html.light .group:hover .group-hover\:text-blue-400 { color: #1d4ed8; }
+    html.light .text-amber-400, html.light .group:hover .group-hover\:text-amber-400 { color: #b45309; }
+    html.light .text-sky-400 { color: #0369a1; }
+
+    /* ── Experience timeline left-border more visible on light ── */
+    html.light .tline-item { border-left-color: rgba(99,102,241,.22); }
+
+    /* ── About section: skill tag chip border stronger ── */
+    html.light .stag { border-color: rgba(99,102,241,.18); }
+
+    /* ══ IMAGE MARQUEE STRIP ══ */
+    .img-strip-outer {
+      padding: 0 0 56px;
+    }
+    .img-strip-wrap {
+      overflow: hidden;
+      padding: 44px 0;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+    }
+    html.light .img-strip-wrap { background: #f0f2f5; }
+    .img-strip-track {
+      display: flex;
+      gap: 20px;
+      width: max-content;
+      animation: marquee 38s linear infinite;
+    }
+    .img-strip-card {
+      width: 360px;
+      height: 230px;
+      border-radius: 20px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      position: relative;
+      cursor: pointer;
+    }
+    html.light .img-strip-card { border-color: rgba(15,23,42,0.07); box-shadow: 0 2px 12px rgba(15,23,42,0.06); }
+    .img-strip-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+      transition: transform .55s cubic-bezier(.16,1,.3,1);
+    }
+    .img-strip-card:hover img { transform: scale(1.07); }
+
+    /* Hover label */
+    .img-strip-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 40px 16px 16px;
+      background: linear-gradient(to top, rgba(0,0,0,.9) 0%, rgba(0,0,0,.4) 60%, transparent 100%);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity .3s ease, transform .3s ease;
+      pointer-events: none;
+    }
+    .img-strip-card:hover .img-strip-label { opacity: 1; transform: translateY(0); }
+    .img-strip-label-cat {
+      display: block;
+      font-size: .5625rem; font-weight: 700;
+      letter-spacing: .15em; text-transform: uppercase;
+      color: rgba(255,255,255,.55); margin-bottom: 4px;
+    }
+    .img-strip-label-name {
+      display: block;
+      font-size: 1rem; font-weight: 800;
+      color: #fff; letter-spacing: -.025em;
+    }
+    /* ══ ABOUT: SPLIT PORTRAIT (photo | cobalt stipple) on the hero's design canvas ══ */
+    #about.abt { position: relative; padding: 0; background: var(--bg); scroll-margin-top: 0; }
+    .abt-stage { position: relative; isolation: isolate; height: 82svh; min-height: 520px; overflow: hidden; background: var(--bg); }
+    .abt-stage canvas { position: relative; z-index: 1; display: block; width: 100%; height: 100%; }
+    .abt-glow { position: absolute; z-index: 0; left: 50%; bottom: -30%; width: 80vh; height: 80vh; transform: translateX(-50%); border-radius: 50%; background: rgba(47,71,214,.25); filter: blur(90px); pointer-events: none; }
+
+    /* Figma-style guide on the split line */
+    .abt-guide { position: absolute; z-index: 2; top: 0; bottom: 0; left: 50%; border-left: 1px dashed rgba(107,128,255,.6); pointer-events: none; }
+    .abt-guide span { position: absolute; top: 92px; left: 8px; white-space: nowrap; border-radius: 4px; background: #4a63f0; padding: 2px 8px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; color: #fff; }
+
+    /* Visitor tag that rides the cursor, same as the hero's */
+    .abt-you { position: absolute; z-index: 3; left: 0; top: 0; opacity: 0; pointer-events: none; transition: opacity .3s; }
+    .abt-you span { display: block; width: max-content; margin: 20px 0 0 20px; border-radius: 6px; border-top-left-radius: 0; background: #ff7a45; padding: 4px 8px; font-size: 12px; font-weight: 700; color: #1b0f08; box-shadow: 0 10px 20px -8px rgba(0,0,0,.5); }
+
+    /* Layers panel, mirroring the hero's */
+    .abt-layers { position: absolute; z-index: 3; left: 4%; bottom: 7%; width: 15rem; display: none; overflow: hidden; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); pointer-events: none; }
+    .abt-layers header { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 700; color: var(--ink); }
+    .abt-layers header span, .abt-layers .hint { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; font-weight: 500; color: var(--muted); }
+    .abt-layers ul { padding: 8px; }
+    .abt-layers li { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; color: var(--ink); transition: background .2s, color .2s; }
+    .abt-layers li svg { width: 14px; height: 14px; opacity: .7; flex-shrink: 0; }
+    .abt-layers .hint { margin-left: auto; }
+    .abt-layers li.is-on { background: #4a63f0; color: #fff; }
+    .abt-layers li.is-on .hint { color: rgba(255,255,255,.75); }
+
+    .abt-copy { position: relative; padding: 56px 20px 96px; }
+    .abt-block + .abt-block { margin-top: 48px; }
+    .abt-kicker { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #8ea0ff; }
+
+    /* Headline in the hero's speckled type, inside a selection frame */
+    .abt-headline { position: relative; display: inline-block; margin-top: 24px; }
+    @media (min-width: 768px) { .abt-headline { margin-top: 60px; } }
+    .abt-title { font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif; font-weight: 900; font-size: clamp(42px, 5vw, 76px); line-height: .95; letter-spacing: -.045em; text-shadow: none !important; }
+    .abt-title .speckle { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    .abt-frame { position: absolute; inset: -10px -14px; border: 1px solid rgba(107,128,255,.9); pointer-events: none; display: none; }
+    .abt-frame-label { position: absolute; top: -26px; left: 0; display: flex; align-items: center; gap: 6px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; color: #8ea0ff; }
+
+    .abt-lead { margin-top: 26px; max-width: 30rem; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.5; color: var(--ink); }
+    .abt-h3 { font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif; font-weight: 800; font-size: clamp(28px, 2.6vw, 40px); line-height: 1.05; letter-spacing: -.03em; color: #8ea0ff; }
+    .abt-h3::before { content: ""; display: block; width: 9px; height: 9px; margin-bottom: 16px; border: 1.5px solid currentColor; background: var(--bg); }
+    .abt-p { margin-top: 14px; max-width: 30rem; font-size: 1.0625rem; line-height: 1.7; color: var(--muted); }
+    .abt-lead strong, .abt-p strong { color: var(--ink); font-weight: 700; }
+    .abt-copy { text-shadow: 0 1px 12px rgba(11,10,15,.9); }
+    html.light .abt-copy { text-shadow: 0 0 10px #f3f1ec, 0 0 3px #f3f1ec; }
+    html.light .abt-kicker, html.light .abt-h3, html.light .abt-frame-label { color: #2f47d6; }
+
+    @media (min-width: 768px) { .abt-frame { display: block; } }
+    @media (min-width: 1024px) { .abt-layers { display: block; } }
+    @media (min-width: 900px) {
+      .abt-stage { position: sticky; top: 0; height: 100vh; min-height: 0; }
+      .abt-copy { margin-top: -100vh; padding: 24vh 5vw 30vh 60%; }
+      .abt-block + .abt-block { margin-top: 80px; }
+    }
+    /* ══ PROJECTS: STACKED SCROLL CARDS ══ */
+    .stk { display: flex; flex-direction: column; gap: 16px; }
+    .stk-card {
+      position: relative; overflow: hidden; border-radius: 32px;
+      padding: clamp(24px, 3.4vw, 44px);
+      display: grid; gap: 32px;
+      transform-origin: 50% 100%;
+    }
+    .stk-text { display: flex; flex-direction: column; min-height: 0; }
+    .stk-meta { display: flex; align-items: center; gap: 10px; }
+    .stk-num { font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif; font-size: 15px; font-weight: 700; opacity: .6; }
+    .stk-pill { padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; line-height: 1; background: rgba(255,255,255,.16); }
+    .stk-title { margin-top: 20px; font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif; font-weight: 900; font-size: clamp(36px, 4.4vw, 64px); line-height: .95; letter-spacing: -.04em; }
+    .stk-desc { margin-top: 16px; max-width: 34rem; font-size: 1.0625rem; line-height: 1.6; opacity: .8; }
+    .stk-tags { margin-top: auto; padding-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .stk-cta {
+      margin-left: auto; display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 18px; border-radius: 999px; border: 0; cursor: pointer;
+      font: inherit; font-size: 14px; font-weight: 700; text-decoration: none;
+      background: #fff; color: #0b0a0f; transition: gap .2s ease, transform .2s ease;
+    }
+    .stk-cta:hover { gap: 12px; transform: translateY(-1px); }
+    .stk-media { position: relative; min-height: 240px; border-radius: 22px; overflow: hidden; background: rgba(0,0,0,.14); }
+    .stk-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .8s cubic-bezier(.16,1,.3,1); }
+    .stk-card:hover .stk-media img { transform: scale(1.04); }
+
+    .stk-cobalt { background: #4a63f0; color: #fff; }
+    .stk-tang   { background: #ff7a45; color: #1b0f08; }
+    .stk-coal   { background: #1a1922; color: #f4f3f7; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+    .stk-lilac  { background: #c3ccff; color: #15141a; }
+    .stk-lime   { background: #d6f36a; color: #15141a; }
+    .stk-tang .stk-pill, .stk-lilac .stk-pill, .stk-lime .stk-pill { background: rgba(0,0,0,.08); }
+    .stk-coal .stk-pill { background: rgba(255,255,255,.08); }
+    .stk-tang .stk-cta, .stk-lilac .stk-cta, .stk-lime .stk-cta { background: #15141a; color: #fff; }
+
+    @media (min-width: 900px) {
+      .stk-card { grid-template-columns: 1fr 1.1fr; }
+    }
+    @media (min-width: 900px) and (min-height: 640px) {
+      .stk { display: block; }
+      .stk-card { position: sticky; top: 88px; height: min(calc(100vh - 120px), 640px); margin-bottom: 26vh; will-change: transform, opacity; }
+      .stk-card:last-child { margin-bottom: 10vh; }
+      .stk-media { min-height: 0; }
+    }
+
+    /* Tag pills — kept for modal */
+    .proj-tags-ref { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+    .proj-tag-ref { padding:3px 10px; border-radius:6px; font-size:.6875rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; }
+
+
+    /* ══ PROCESS STEPS ══ */
+    .ps-layout { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
+
+    /* ── Sticky image (right col) ── */
+    .ps-sticky { position:sticky; top:7rem; }
+    .ps-sticky-img-wrap {
+      border-radius:16px; overflow:hidden; aspect-ratio:527/506;
+      background:var(--surface); position:relative;
+      box-shadow:0 0 0 1px rgba(99,102,241,.12), 0 32px 80px -12px rgba(99,102,241,.18);
+    }
+    .ps-sticky-img-wrap img {
+      width:100%; height:100%; object-fit:cover; display:block;
+      transition:opacity .45s cubic-bezier(.4,0,.2,1);
+    }
+    .ps-sticky-img-wrap img.ps-fade { opacity:0; }
+    .ps-img-label {
+      position:absolute; bottom:0; left:0; right:0; padding:20px 24px;
+      background:linear-gradient(to top,rgba(8,8,8,.88) 0%,transparent 100%);
+      pointer-events:none;
+    }
+    .ps-img-label-num { font-size:.625rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:#a78bfa; margin-bottom:4px; }
+    .ps-img-label-title { font-size:.9375rem; font-weight:600; color:#fff; }
+
+    /* ── Steps column (left col) ── */
+    .ps-steps-col { position:relative; padding-left:50px; }
+
+    /* Vertical track line */
+    .ps-line-track {
+      position:absolute; left:16px; top:14px; bottom:4px;
+      width:2px; border-radius:2px;
+      background:rgba(255,255,255,.07); overflow:hidden;
+    }
+    /* Animated fill driven by JS */
+    .ps-line-fill {
+      width:100%; height:0%;
+      background:linear-gradient(to bottom,#6366f1,#a78bfa);
+      border-radius:2px;
+      transition:height .4s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* Individual step */
+    .ps-step { position:relative; padding-bottom:80px; transition:opacity .4s ease; }
+    .ps-step:last-child { padding-bottom:0; }
+    .ps-step:not(.ps-active) { opacity:.28; }
+
+    /* Dot on the track */
+    .ps-step-dot {
+      position:absolute; left:-35px; top:12px;
+      width:8px; height:8px; border-radius:50%;
+      background:rgba(99,102,241,.15);
+      border:2px solid rgba(99,102,241,.2);
+      transition:background .35s, border-color .35s, box-shadow .35s;
+    }
+    .ps-step.ps-active .ps-step-dot {
+      background:#6366f1; border-color:#6366f1;
+      box-shadow:0 0 12px 3px rgba(99,102,241,.45);
+    }
+
+    /* Step number — only visible on mobile */
+    .ps-num-inline { display:none; font-size:.875rem; font-weight:500; color:var(--subtle); margin-bottom:4px; }
+
+    /* Typography — matching ZeeFrames' fs_36 fw_600 / fs_18 / fs_16 */
+    .ps-title { font-size:2.25rem; font-weight:600; line-height:1.1; letter-spacing:-.02em; color:var(--text); margin-bottom:0; }
+    .ps-subtitle { font-size:1.0625rem; color:var(--muted); margin-top:6px; margin-bottom:16px; }
+    .ps-desc { font-size:.9375rem; line-height:1.7; color:var(--muted); }
+
+    /* Per-step inline image (mobile only, hidden on desktop) */
+    .ps-step-img { display:none; }
+
+    /* Mobile */
+    @media(max-width:900px) {
+      .ps-layout { grid-template-columns:1fr; gap:0; }
+      .ps-sticky { display:none; }
+      .ps-steps-col { padding-left:36px; }
+      .ps-line-track { left:11px; }
+      .ps-step-dot { left:-26px; }
+      .ps-num-inline { display:block; }
+      .ps-title { font-size:1.75rem; }
+      .ps-subtitle { font-size:.9375rem; }
+      .ps-step { padding-bottom:56px; }
+      .ps-step-img {
+        display:block;
+        width:100%;
+        border-radius:12px;
+        overflow:hidden;
+        margin-top:20px;
+        aspect-ratio:527/506;
+        object-fit:cover;
+        box-shadow:0 0 0 1px rgba(99,102,241,.12), 0 16px 40px -8px rgba(99,102,241,.15);
+      }
+    }
+    @media(max-width:480px) {
+      .ps-steps-col { padding-left:28px; }
+      .ps-line-track { left:8px; }
+      .ps-step-dot { left:-22px; }
+      .ps-title { font-size:1.5rem; }
+    }
+
+    /* ══ MODAL ══ */
+    .modal-bg {
+      position:fixed; inset:0; background:rgba(0,0,0,.75);
+      backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+      z-index:200; display:flex; align-items:center; justify-content:center;
+      padding:24px; opacity:0; pointer-events:none; transition:opacity .3s;
+    }
+    .modal-bg.open { opacity:1; pointer-events:all; }
+    .modal-box {
+      background:var(--bg2); border:1px solid var(--border);
+      border-radius:24px; max-width:740px; width:100%;
+      max-height:88vh; overflow-y:auto; padding:48px;
+      transform:scale(.94) translateY(12px);
+      transition:transform .35s cubic-bezier(.16,1,.3,1); position:relative;
+    }
+    html.light .modal-box { background:#fff; }
+    @media(max-width:640px){ .modal-box { padding:28px 20px; } }
+    .modal-bg.open .modal-box { transform:none; }
+    .modal-close {
+      position:absolute; top:18px; right:18px; width:34px; height:34px; border-radius:50%;
+      background:var(--surface); border:1px solid var(--border);
+      cursor:pointer; display:flex; align-items:center; justify-content:center;
+      color:var(--muted); font-size:1rem; line-height:1; transition:all .2s;
+    }
+    .modal-close:hover { background:rgba(99,102,241,.1); color:var(--text); }
+    .modal-img-ref { width:100%; aspect-ratio:16/8; border-radius:16px; overflow:hidden; margin-bottom:32px; }
+    .modal-img-ref img { width:100%; height:100%; object-fit:cover; object-position:top; display:block; }
+    .modal-title-ref { font-size:1.75rem; font-weight:700; letter-spacing:-.03em; color:var(--text); margin-bottom:8px; }
+    .modal-overview-ref { font-size:.9375rem; color:var(--muted); line-height:1.7; margin-bottom:28px; }
+    .modal-section-ref { margin-bottom:28px; }
+    .modal-section-ref h4 { font-size:.75rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#6366f1; margin-bottom:10px; }
+    .modal-section-ref p, .modal-section-ref li { font-size:.9375rem; color:var(--muted); line-height:1.7; }
+    .modal-section-ref ul { padding-left:20px; }
+    .modal-section-ref li { margin-bottom:6px; }
+    .modal-tag-ref { margin-bottom:12px; }
+    .pt-wrap { display:flex; gap:0; flex-wrap:wrap; margin-bottom:8px; }
+    .pt-step { flex:1; min-width:80px; text-align:center; padding:10px 8px; background:var(--surface); font-size:.75rem; font-weight:500; color:var(--muted); border-right:1px solid var(--border); transition:all .2s; }
+    .pt-step:first-child { border-radius:8px 0 0 8px; }
+    .pt-step:last-child  { border-right:none; border-radius:0 8px 8px 0; }
+    .pt-step.active { background:rgba(99,102,241,.15); color:#6366f1; font-weight:600; }
+    .metric-row { display:flex; gap:24px; flex-wrap:wrap; }
+    .metric { text-align:center; }
+    .metric-val { font-size:1.75rem; font-weight:700; letter-spacing:-.03em; color:#6366f1; }
+    .metric-lbl { font-size:.75rem; color:var(--muted); }
+
+    /* Tie the ported sections to the new hero's type + colour */
+    main section:not(#hero) h2, footer .grad { font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif; letter-spacing: -.035em; }
+    .grad { background: linear-gradient(135deg, #a9b6ff 0%, #6b80ff 45%, #4a63f0 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    #navTabs a[aria-current="page"] { color: var(--ink); background: var(--panel); }
+    /* ══ LET'S TALK + FOOTER (always dark, in both themes) ══ */
+    .lt {
+      --ink: #f4f3f7; --muted: rgba(244,243,247,.62); --line: rgba(255,255,255,.1); --soft: rgba(255,255,255,.07);
+      --name-a: #f6f6f8; --name-b: #cfcfd6;
+      position: relative; overflow: hidden; background: #0b0a0f; color: var(--ink);
+      border-top: 1px solid var(--line);
+    }
+    .lt-wrap { max-width: 80rem; margin: 0 auto; padding: clamp(72px, 10vw, 128px) 20px 0; }
+    .lt-cta { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px; padding-bottom: clamp(48px, 7vw, 88px); }
+    .lt-cta::after, .lt-bottom::before { content: ""; position: absolute; left: 50%; width: 100vw; transform: translateX(-50%); border-top: 1px solid var(--line); pointer-events: none; }
+    .lt-cta::after { bottom: 0; }
+    .lt-bottom::before { top: 0; }
+    .lt-h { flex: 1 1 0; min-width: min(100%, 9ch); max-width: 15ch; color: #f4f3f7; font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif; font-weight: 900; font-size: clamp(44px, 6.4vw, 104px); line-height: .92; letter-spacing: -.05em; }
+    .lt-h .speckle { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    .lt-btn { flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; border-radius: 999px; background: #f4f3f7; color: #0b0a0f; font-size: 15px; font-weight: 800; text-decoration: none; transition: gap .25s ease, background .25s ease, color .25s ease, transform .25s ease; }
+    .lt-btn:hover { gap: 14px; background: #4a63f0; color: #fff; transform: translateY(-2px); }
+    .lt-btn svg { transition: transform .25s ease; }
+    .lt-btn:hover svg { transform: rotate(45deg); }
+
+    .lt-meta { display: grid; gap: 40px; padding: 44px 0 20px; grid-template-columns: 1fr; }
+    .lt-id { display: flex; flex-direction: column; gap: 4px; }
+    .lt-name { font-size: 13px; color: var(--muted); }
+    .lt-role { font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -.02em; }
+    .lt-status { margin-top: 14px; display: inline-flex; align-items: center; gap: 8px; width: fit-content; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--muted); }
+    .lt-status i { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 4px rgba(52,211,153,.18); }
+    .lt-col { display: flex; flex-direction: column; gap: 10px; }
+    .lt-col-h { margin-bottom: 4px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #8ea0ff; }
+    .lt-col a { width: fit-content; font-size: 15px; color: var(--ink); text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s ease, color .2s; }
+    .lt-col a:hover { color: #8ea0ff; background-size: 100% 1px; }
+
+    .lt-marquee { overflow: hidden; padding: 8px 0 0; user-select: none; }
+    .lt-marquee-track { display: flex; width: max-content; gap: .35em; animation: ltMarquee 38s linear infinite; font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif; font-weight: 900; font-size: clamp(72px, 12vw, 190px); line-height: 1.02; letter-spacing: -.04em; text-transform: uppercase; color: rgba(244,243,247,.09); white-space: nowrap; }
+    .lt-marquee:hover .lt-marquee-track { animation-play-state: paused; }
+    @keyframes ltMarquee { to { transform: translateX(-50%); } }
+
+    .lt-bottom { position: relative; max-width: 80rem; margin: 0 auto; padding: 22px 20px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--muted); }
+    .lt-social { display: inline-flex; gap: 8px; }
+    .lt-social a { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--line); color: var(--muted); transition: color .2s, border-color .2s, background .2s; }
+    .lt-social a:hover { color: #fff; background: #4a63f0; border-color: #4a63f0; }
+
+    @media (min-width: 768px) {
+      .lt-wrap, .lt-bottom { padding-left: 32px; padding-right: 32px; }
+      .lt-meta { grid-template-columns: 1.4fr 1fr 1fr; }
+    }
+  </style>
+</head>
+
+<body class="grain font-sans antialiased overflow-x-hidden">
+
+  <!-- ============ NAV: floating toolbar ============ -->
+  <header class="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
+    <nav class="relative mx-auto flex h-14 max-w-[1400px] items-center justify-between gap-3 rounded-2xl border border-[color:var(--line)] bg-[color:var(--panel)] pl-2 pr-2 shadow-[0_12px_40px_-16px_rgba(0,0,0,.6)] backdrop-blur-xl">
+
+      <!-- File-name style brand -->
+      <a href="index.html" class="group flex items-center gap-2.5 rounded-xl py-1.5 pl-1.5 pr-2.5 transition hover:bg-[color:var(--soft)]">
+        <span class="grid h-9 w-9 place-items-center rounded-[10px] bg-[radial-gradient(circle_at_30%_25%,#8ea0ff,#4a63f0_55%,#2236b0)] font-display text-[13px] font-black tracking-tight text-white shadow-[inset_0_1px_0_rgba(255,255,255,.35)]">OA</span>
+        <span class="leading-tight">
+          <span class="block text-[13px] font-extrabold">Onyinyechi Alikor</span>
+          <span class="hidden font-mono text-[10.5px] text-[color:var(--muted)] sm:block">portfolio / 2026</span>
+        </span>
+        <svg class="hidden h-3.5 w-3.5 text-[color:var(--muted)] transition group-hover:translate-y-0.5 sm:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </a>
+
+      <!-- Tool-tab links with a sliding highlight -->
+      <ul id="navTabs" class="absolute left-1/2 hidden -translate-x-1/2 items-center rounded-xl bg-[color:var(--soft)] p-1 text-[13px] font-semibold md:flex">
+        <span id="navPill" class="absolute inset-y-1 left-0 w-0 rounded-lg bg-cobalt-500 opacity-0 shadow-[0_4px_14px_-4px_rgba(74,99,240,.9)] transition-all duration-300 ease-out"></span>
+        <li><a href="index.html#projects" class="relative flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-[color:var(--muted)] transition-colors hover:text-white">Work</a></li>
+        <li><a href="about.html" aria-current="page" class="relative flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-[color:var(--muted)] transition-colors hover:text-white">About</a></li>
+        <li><a href="index.html#process" class="relative flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-[color:var(--muted)] transition-colors hover:text-white">Process</a></li>
+        <li><a href="contact.html" class="relative flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-[color:var(--muted)] transition-colors hover:text-white">Contact</a></li>
+      </ul>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Presence avatars (match the hero cursors) -->
+        <div class="mr-1 hidden items-center lg:flex" aria-hidden="true">
+          <span class="grid h-8 w-8 place-items-center rounded-full border-2 border-[color:var(--bg)] bg-cobalt-500 text-[10px] font-extrabold text-white" title="Onyinyechi">OA</span>
+          <span class="-ml-2 grid h-8 w-8 place-items-center rounded-full border-2 border-[color:var(--bg)] bg-tang text-[10px] font-extrabold text-[#1b0f08]" title="You">You</span>
+        </div>
+        <span class="mr-1 hidden h-6 w-px bg-[color:var(--line)] lg:block"></span>
+
+        <a href="https://drive.google.com/file/d/1xRXorz7tOf1yr-cbv_f9tqcDHaSBpfkU/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="hidden h-9 items-center gap-2 rounded-xl px-3 text-[13px] font-bold text-[color:var(--muted)] transition hover:bg-[color:var(--soft)] hover:text-[color:var(--ink)] sm:flex">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+          Résumé
+        </a>
+        <button id="themeToggle" aria-label="Toggle colour theme" class="grid h-9 w-9 place-items-center rounded-xl text-[color:var(--muted)] transition hover:bg-[color:var(--soft)] hover:text-[color:var(--ink)]">
+          <svg id="iconSun" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg id="iconMoon" class="hidden h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <a href="contact.html" class="hidden h-10 items-center gap-2 rounded-xl bg-cobalt-500 px-4 text-[13px] font-bold text-white shadow-[0_6px_20px_-6px_rgba(74,99,240,.9),inset_0_1px_0_rgba(255,255,255,.25)] transition hover:-translate-y-0.5 hover:bg-cobalt-400 sm:flex">
+          Let’s talk
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <button id="menuToggle" aria-label="Open menu" aria-expanded="false" class="grid h-10 w-10 place-items-center rounded-xl bg-[color:var(--soft)] md:hidden">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path id="menuIcon" d="M4 8h16M4 16h16"/></svg>
+        </button>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="mobileMenu" class="absolute inset-x-0 top-full mt-2 rounded-2xl border border-[color:var(--line)] bg-[color:var(--bg)] p-2 shadow-2xl md:hidden" hidden>
+        <a href="index.html#projects" class="block rounded-xl px-4 py-3 text-[15px] font-semibold hover:bg-[color:var(--soft)]">Work</a>
+        <a href="about.html" aria-current="page" class="block rounded-xl px-4 py-3 text-[15px] font-semibold hover:bg-[color:var(--soft)]">About</a>
+        <a href="index.html#process" class="block rounded-xl px-4 py-3 text-[15px] font-semibold hover:bg-[color:var(--soft)]">Process</a>
+        <a href="contact.html" class="block rounded-xl px-4 py-3 text-[15px] font-semibold hover:bg-[color:var(--soft)]">Contact</a>
+        <div class="mt-2 grid grid-cols-2 gap-2 border-t border-[color:var(--line)] pt-3">
+          <a href="https://drive.google.com/file/d/1xRXorz7tOf1yr-cbv_f9tqcDHaSBpfkU/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="grid h-11 place-items-center rounded-xl bg-[color:var(--soft)] text-sm font-bold">Résumé</a>
+          <a href="contact.html" class="grid h-11 place-items-center rounded-xl bg-cobalt-500 text-sm font-bold text-white">Let’s talk</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+<section id="about" class="abt">
+
+  <!-- Pinned portrait on the hero's dot-grid canvas: left half photo, right half cobalt dots; the cursor paints between them -->
+  <div class="abt-stage" id="abtStage">
+    <div class="canvas pointer-events-none absolute inset-0 z-0"></div>
+    <div class="abt-glow"></div>
+    <canvas id="abtCanvas" role="img" aria-label="Portrait of Onyinyechi Alikor, half photograph and half drawn in fine cobalt dots"></canvas>
+    <div class="abt-guide" aria-hidden="true"><span>original / dots</span></div>
+    <div class="abt-you" id="abtYou" aria-hidden="true"><span>You 👋</span></div>
+
+    <aside class="abt-layers" aria-hidden="true">
+      <header>Layers <span>about.fig</span></header>
+      <ul>
+        <li><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3.5 1v10M8.5 1v10M1 3.5h10M1 8.5h10"/></svg>Portrait.jpg</li>
+        <li><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 1 11 6 6 11 1 6z"/></svg>Stipple</li>
+        <li id="abtBrushRow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 4 4L8 20H4v-4z"/><path d="m13 7 4 4"/></svg>Your brush<span class="hint">move to paint</span></li>
+      </ul>
+    </aside>
+  </div>
+
+  <div class="abt-copy">
+
+    <div class="abt-block">
+      <span class="abt-kicker">About Me</span>
+      <div class="abt-headline">
+        <h2 class="abt-title"><span class="speckle name-sans">Crafting experiences,</span> <span class="speckle name-accent">one pixel at a time.</span></h2>
+        <div class="abt-frame" aria-hidden="true">
+          <span class="handle -left-[5px] -top-[5px]"></span>
+          <span class="handle -right-[5px] -top-[5px]"></span>
+          <span class="handle -bottom-[5px] -left-[5px]"></span>
+          <span class="handle -bottom-[5px] -right-[5px]"></span>
+          <span class="abt-frame-label"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3.5 1v10M8.5 1v10M1 3.5h10M1 8.5h10"/></svg>about / headline</span>
+        </div>
+      </div>
+      <p class="abt-lead">I'm a Product Designer who enjoys solving real problems through <strong>simple, human-centered design.</strong></p>
+    </div>
+
+    <div class="abt-block">
+      <h3 class="abt-h3">Why design</h3>
+      <p class="abt-p">I got into design because I kept noticing how many digital products frustrate users — and I wanted to understand <strong>why,</strong> and how to fix it.</p>
+    </div>
+
+    <div class="abt-block">
+      <h3 class="abt-h3">Users first</h3>
+      <p class="abt-p">Through internships, design challenges, and real projects, I've learned to always start with users. I rely on research and feedback to guide my decisions — <strong>not guesswork.</strong></p>
+      <div class="glass rounded-2xl p-6 mt-8 max-w-[30rem]" style="border-color:rgba(74,99,240,.25)">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+            <i data-lucide="lightbulb" class="w-4 h-4 text-indigo-400"></i>
+          </div>
+          <div>
+            <p class="text-sm font-semibold mb-1.5" style="color:var(--text)">Design Philosophy</p>
+            <p class="text-sm leading-relaxed" style="color:var(--muted)">"Good design is the kind you don't have to think about — it just works naturally."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="abt-block">
+      <h3 class="abt-h3">What's next</h3>
+      <p class="abt-p">I'm looking to join a product team where I can build useful products that <strong>improve people's lives</strong> while also helping the business grow.</p>
+      <a href="https://drive.google.com/file/d/1xRXorz7tOf1yr-cbv_f9tqcDHaSBpfkU/view?usp=sharing" target="_blank" rel="noopener noreferrer"
+        class="mt-6 inline-flex items-center gap-2 px-5 py-2.5 glass rounded-xl text-sm font-semibold hover:border-indigo-400/50 transition-all"
+        style="color:var(--text)">
+        <i data-lucide="external-link" class="w-4 h-4"></i>View Resume
+      </a>
+    </div>
+
+    <div class="abt-block">
+      <h3 class="abt-h3">Core skills</h3>
+      <div class="flex flex-wrap gap-2.5 mt-5 max-w-[34rem]">
+        <span class="stag text-sm px-4 py-2 rounded-xl">UX Research</span>
+        <span class="stag text-sm px-4 py-2 rounded-xl">Wireframing</span>
+        <span class="stag text-sm px-4 py-2 rounded-xl">User Flows</span>
+        <span class="stag text-sm px-4 py-2 rounded-xl">Prototyping</span>
+        <span class="stag text-sm px-4 py-2 rounded-xl">Design Systems</span>
+        <span class="stag text-sm px-4 py-2 rounded-xl">Usability Testing</span>
+        <span class="stag text-sm px-4 py-2 rounded-xl">Interaction Design</span>
+        <span class="stag text-sm px-4 py-2 rounded-xl">Figma</span>
+        <span class="stag text-sm px-4 py-2 rounded-xl">FigJam</span>
+        <span class="stag text-sm px-4 py-2 rounded-xl">Information Architecture</span>
+        <span class="stag text-sm px-4 py-2 rounded-xl">Design Thinking</span>
+        <span class="stag text-sm px-4 py-2 rounded-xl">Accessibility (WCAG)</span>
+        <span class="stag text-sm px-4 py-2 rounded-xl">HTML</span>
+        <span class="stag text-sm px-4 py-2 rounded-xl">CSS</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+  </main>
+
+
+<!-- ═══════════════ LET'S TALK + FOOTER ═══════════════ -->
+<footer class="lt" id="lets-talk">
+  <div class="lt-wrap">
+    <div class="lt-cta">
+      <h2 class="lt-h">Let's create meaningful experiences together.</h2>
+      <a href="contact.html" class="lt-btn">Let's talk
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
+    </div>
+
+    <div class="lt-meta">
+      <div class="lt-id">
+        <span class="lt-name">Onyinyechi Alikor</span>
+        <span class="lt-role">Product Designer</span>
+        <span class="lt-status"><i></i>Open to new projects</span>
+      </div>
+      <nav class="lt-col" aria-label="Footer">
+        <span class="lt-col-h">/navigate to</span>
+        <a href="index.html">Home</a>
+        <a href="index.html#projects">Work</a>
+        <a href="about.html">About Me</a>
+        <a href="index.html#process">Process</a>
+        <a href="contact.html">Contact Me</a>
+      </nav>
+      <div class="lt-col">
+        <span class="lt-col-h">/find me</span>
+        <a href="https://www.linkedin.com/in/onyinyechi-alikor-334a831b5/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.behance.net/onyinyechialikor" target="_blank" rel="noopener noreferrer">Behance</a>
+        <a href="mailto:alikoronyx@gmail.com">Email</a>
+        <a href="https://drive.google.com/file/d/1xRXorz7tOf1yr-cbv_f9tqcDHaSBpfkU/view?usp=sharing" target="_blank" rel="noopener noreferrer">Résumé</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="lt-marquee" aria-hidden="true">
+    <div class="lt-marquee-track">
+      <span>Let's create meaningful experiences</span><span>·</span><span>Let's create meaningful experiences</span><span>·</span>
+      <span>Let's create meaningful experiences</span><span>·</span><span>Let's create meaningful experiences</span><span>·</span>
+    </div>
+  </div>
+
+  <div class="lt-bottom">
+    <span>Designed &amp; built with care — and a lot of coffee.</span>
+    <span>© <span id="copy-year">2026</span> Onyinyechi Alikor</span>
+    <span class="lt-social">
+      <a href="https://www.linkedin.com/in/onyinyechi-alikor-334a831b5/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </a>
+      <a href="https://www.behance.net/onyinyechialikor" target="_blank" rel="noopener noreferrer" aria-label="Behance">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7.803 5.731c.589 0 1.119.051 1.605.155.483.103.895.273 1.243.508.343.235.611.547.804.939.187.387.28.855.28 1.39 0 .598-.135 1.096-.406 1.489-.269.394-.668.722-1.191.985.719.207 1.253.566 1.603 1.081.347.513.521 1.137.521 1.869 0 .584-.111 1.094-.336 1.531a3.051 3.051 0 01-.935 1.095 4.27 4.27 0 01-1.375.642c-.513.138-1.048.209-1.606.209H2V5.731h5.803zm-.351 4.972c.48 0 .878-.114 1.192-.347.312-.231.467-.604.467-1.105 0-.27-.046-.493-.141-.672a1.12 1.12 0 00-.383-.435 1.673 1.673 0 00-.56-.236 2.885 2.885 0 00-.672-.075H4.421v2.87h3.031zm.164 5.239c.248 0 .486-.025.712-.072a1.75 1.75 0 00.603-.237 1.201 1.201 0 00.424-.45c.107-.191.161-.441.161-.742 0-.591-.169-1.01-.507-1.259-.338-.249-.783-.373-1.334-.373H4.421v3.133h3.195zM15.661 16.45c.348.337.854.506 1.518.506.473 0 .882-.119 1.225-.355.342-.237.551-.487.629-.753h2.182c-.348 1.024-.881 1.754-1.597 2.19-.716.438-1.585.657-2.607.657-.707 0-1.343-.112-1.907-.338a4.099 4.099 0 01-1.463-.963 4.281 4.281 0 01-.939-1.486 5.347 5.347 0 01-.329-1.904c0-.679.112-1.311.336-1.899a4.38 4.38 0 01.955-1.501 4.28 4.28 0 011.474-.987c.571-.235 1.198-.352 1.876-.352.771 0 1.455.149 2.046.443a4.05 4.05 0 011.467 1.192c.391.5.669 1.073.835 1.719.164.646.215 1.323.148 2.027h-6.517c.02.754.247 1.306.595 1.644zm2.637-4.498a1.87 1.87 0 00-1.437-.524c-.41 0-.751.068-1.021.205a2.04 2.04 0 00-.671.524 2.01 2.01 0 00-.36.702 3.17 3.17 0 00-.123.748h4.142c-.094-.717-.323-1.265-.53-1.655zm-3.442-4.632h4.642v1.147h-4.642V7.32z"/></svg>
+      </a>
+    </span>
+  </div>
+</footer>
+
+  <script>
+    // Nav: sliding highlight follows the hovered tab
+    const tabs = document.getElementById('navTabs');
+    const pill = document.getElementById('navPill');
+    tabs.querySelectorAll('a').forEach((a) => a.addEventListener('mouseenter', () => {
+      pill.style.left = a.offsetLeft + 'px';
+      pill.style.width = a.offsetWidth + 'px';
+      pill.style.opacity = 1;
+    }));
+    tabs.addEventListener('mouseleave', () => (pill.style.opacity = 0));
+
+    // Nav: mobile menu
+    const menuBtn = document.getElementById('menuToggle');
+    const menu = document.getElementById('mobileMenu');
+    const menuIcon = document.getElementById('menuIcon');
+    menuBtn.addEventListener('click', () => {
+      const open = menu.hidden;
+      menu.hidden = !open;
+      menuBtn.setAttribute('aria-expanded', open);
+      menuIcon.setAttribute('d', open ? 'M6 6l12 12M18 6 6 18' : 'M4 8h16M4 16h16');
+    });
+
+    // Theme toggle
+    const root = document.documentElement;
+    const sun = document.getElementById('iconSun');
+    const moon = document.getElementById('iconMoon');
+    function applyTheme(light) {
+      root.classList.toggle('light', light);
+      sun.classList.toggle('hidden', light);
+      moon.classList.toggle('hidden', !light);
+    }
+    try { applyTheme(localStorage.getItem('theme') === 'light'); } catch (e) {}
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const light = !root.classList.contains('light');
+      applyTheme(light);
+      try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) {}
+    });
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+      menu.hidden = true;
+      menuBtn.setAttribute('aria-expanded', false);
+      menuIcon.setAttribute('d', 'M4 8h16M4 16h16');
+    }));
+
+    lucide.createIcons();
+  // --- About: split portrait (photo | stipple), grain intro, cursor brush that swaps the two ---
+  (function () {
+    var section = document.getElementById('about');
+    var stage = document.getElementById('abtStage');
+    var canvas = document.getElementById('abtCanvas');
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext('2d');
+    var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var root = document.documentElement;
+
+    // Where the face sits in the source photo, so it lands on the split line.
+    var FACE_X = 0.475, SRC_TOP = 30, SRC_SPAN = 860, BS = 2, BRUSH = 70, INTRO_MS = 2600, HEAL_MS = 2600;
+
+    var W = 0, H = 0, dpr = 1, split = 0;
+    var photo = document.createElement('canvas'), pctx = photo.getContext('2d');
+    var stipple = document.createElement('canvas'), sctx = stipple.getContext('2d', { willReadFrequently: true });
+    var layer = document.createElement('canvas'), lctx = layer.getContext('2d');
+    var key = document.createElement('canvas'), kctx = key.getContext('2d', { willReadFrequently: true });
+    var brush = document.createElement('canvas'), bctx = brush.getContext('2d');
+    var noise = document.createElement('canvas'), nctx = noise.getContext('2d');
+    var noiseVals, noiseImg, keyNoise;
+    var introStart = 0, introDone = reduced, lastPaint = -1e9, last = null, queued = false, visible = false, ready = false;
+
+    var img = new Image();
+    img.onload = function () { ready = true; build(); draw(performance.now()); };
+    img.src = '../images/myimage.jpeg';
+
+    var you = document.getElementById('abtYou');
+    var brushRow = document.getElementById('abtBrushRow');
+    function isLight() { return root.classList.contains('light'); }
+
+    function build() {
+      if (!ready) return;
+      var r = stage.getBoundingClientRect();
+      W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      split = Math.round(W / 2);
+      canvas.width = layer.width = photo.width = Math.round(W * dpr);
+      canvas.height = layer.height = photo.height = Math.round(H * dpr);
+      key.width = brush.width = Math.ceil(W / BS); key.height = brush.height = Math.ceil(H / BS);
+      keyNoise = new Uint8Array(key.width * key.height);
+      for (var q = 0; q < keyNoise.length; q++) keyNoise[q] = 1 + Math.random() * 253;
+      buildPhoto(); buildStipple(); buildNoise();
+    }
+
+    function buildPhoto() {
+      var iw = img.naturalWidth, ih = img.naturalHeight;
+      var s = (H * dpr) / SRC_SPAN;
+      var dw = iw * s, dh = ih * s, dx = split * dpr - iw * FACE_X * s, dy = -SRC_TOP * s;
+
+      // The photo floats on the page's dot-grid canvas: feathered sides, fading out toward the bottom.
+      pctx.clearRect(0, 0, photo.width, photo.height);
+      pctx.globalCompositeOperation = 'source-over';
+      pctx.drawImage(img, dx, dy, dw, dh);
+      var m = pctx.createLinearGradient(dx, 0, dx + dw, 0);
+      m.addColorStop(0, 'rgba(0,0,0,0)'); m.addColorStop(0.2, '#000');
+      m.addColorStop(0.8, '#000'); m.addColorStop(1, 'rgba(0,0,0,0)');
+      pctx.globalCompositeOperation = 'destination-in';
+      pctx.fillStyle = m; pctx.fillRect(0, 0, photo.width, photo.height);
+      var v = pctx.createLinearGradient(0, 0, 0, photo.height);
+      v.addColorStop(0, '#000'); v.addColorStop(0.62, '#000'); v.addColorStop(0.97, 'rgba(0,0,0,0)');
+      pctx.fillStyle = v; pctx.fillRect(0, 0, photo.width, photo.height);
+      pctx.globalCompositeOperation = 'source-over';
+    }
+
+    // Stochastic dither at 1 CSS px: cobalt dots on a transparent sheet, so the page canvas shows through.
+    // The backdrop is close in tone to the face, so features get an unsharp boost to stand out.
+    function buildStipple() {
+      if (!W) return;
+      sctx.clearRect(0, 0, W, H);
+      stipple.width = W; stipple.height = H;
+      var small = document.createElement('canvas'); small.width = Math.ceil(W / 12); small.height = Math.ceil(H / 12);
+      small.getContext('2d').drawImage(photo, 0, 0, small.width, small.height);
+      sctx.imageSmoothingEnabled = true;
+      sctx.drawImage(small, 0, 0, W, H);
+      var blur = sctx.getImageData(0, 0, W, H).data;
+      sctx.clearRect(0, 0, W, H);
+      sctx.drawImage(photo, 0, 0, W, H);
+      var d = sctx.getImageData(0, 0, W, H), px = d.data, n = W * H, lum = new Float32Array(n), hist = new Uint32Array(256), counted = 0, i;
+      for (i = 0; i < n; i++) {
+        var j = i * 4;
+        var l = 0.299 * px[j] + 0.587 * px[j + 1] + 0.114 * px[j + 2];
+        var b = 0.299 * blur[j] + 0.587 * blur[j + 1] + 0.114 * blur[j + 2];
+        l = Math.min(255, Math.max(0, l + 1.3 * (l - b)));
+        lum[i] = l;
+        if (px[j + 3] > 200) { hist[l | 0]++; counted++; }
+      }
+      var lo = pct(hist, counted, 0.03), hi = pct(hist, counted, 0.97), span = Math.max(1, hi - lo);
+      // Dark theme: light cobalt dots where the photo is bright. Light theme: deep cobalt dots where it is dark.
+      var light = isLight(), ink = light ? [34, 54, 176] : [142, 160, 255];
+      // The drawing trails off where the text column starts, so copy sits on a near-clean canvas.
+      var fadeFrom = W >= 900 ? W * 0.535 : W, fadeSpan = W * 0.06;
+      for (i = 0; i < n; i++) {
+        var a = px[i * 4 + 3] / 255;
+        var t = Math.min(1, Math.max(0, (lum[i] - lo) / span));
+        var p = light ? Math.pow(Math.max(0, (0.7 - t) / 0.7), 1.5) : Math.pow(Math.max(0, (t - 0.28) / 0.72), 1.25);
+        p *= a;
+        var x = i % W;
+        if (x > fadeFrom) { var f = Math.min(1, (x - fadeFrom) / fadeSpan); p *= 1 - f * f * (3 - 2 * f); }
+        var on = Math.random() < p;
+        px[i * 4] = ink[0]; px[i * 4 + 1] = ink[1]; px[i * 4 + 2] = ink[2]; px[i * 4 + 3] = on ? 255 : 0;
+      }
+      sctx.putImageData(d, 0, 0);
+    }
+
+    function pct(hist, n, q) {
+      var target = n * q, acc = 0;
+      for (var k = 0; k < 256; k++) { acc += hist[k]; if (acc >= target) return k; }
+      return 255;
+    }
+
+    function buildNoise() {
+      if (introDone) return;
+      noise.width = Math.ceil(W / 2); noise.height = Math.ceil(H / 2);
+      noiseImg = nctx.createImageData(noise.width, noise.height);
+      noiseVals = new Float32Array(noise.width * noise.height);
+      for (var i = 0; i < noiseVals.length; i++) noiseVals[i] = Math.random();
+    }
+
+    function ease(t) { return t < 0 ? 0 : t > 1 ? 1 : 1 - Math.pow(1 - t, 3); }
+
+    function stippleThrough(maskCanvas, smooth) {
+      lctx.globalCompositeOperation = 'source-over';
+      lctx.clearRect(0, 0, layer.width, layer.height);
+      lctx.imageSmoothingEnabled = false;
+      lctx.drawImage(stipple, 0, 0, layer.width, layer.height);
+      lctx.globalCompositeOperation = 'destination-in';
+      lctx.imageSmoothingEnabled = smooth;
+      lctx.drawImage(maskCanvas, 0, 0, layer.width, layer.height);
+      ctx.drawImage(layer, 0, 0);
+    }
+
+    function draw(now) {
+      queued = false;
+      if (!ready || !W) return;
+
+      if (!introDone && introStart) {
+        var t = (now - introStart) / INTRO_MS;
+        // Grain sprinkles in until the face has formed, then the photo's colour fills the left half.
+        var a = ease(t / 0.55), ph = ease((t - 0.48) / 0.52);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        var buf = new Uint32Array(noiseImg.data.buffer);
+        for (var i = 0; i < noiseVals.length; i++) buf[i] = noiseVals[i] < a ? 0xff000000 : 0;
+        nctx.putImageData(noiseImg, 0, 0);
+        stippleThrough(noise, false);
+        if (ph > 0) {
+          ctx.save(); ctx.globalAlpha = ph;
+          ctx.beginPath(); ctx.rect(0, 0, split * dpr, canvas.height); ctx.clip();
+          ctx.drawImage(photo, 0, 0); ctx.restore();
+        }
+        if (t >= 1) { introDone = true; noiseVals = null; }
+        queue();
+        return;
+      }
+      if (!introDone) { ctx.clearRect(0, 0, canvas.width, canvas.height); return; }
+
+      // Brush heals back over time.
+      var idle = now - lastPaint;
+      if (idle > HEAL_MS) bctx.clearRect(0, 0, brush.width, brush.height);
+      else {
+        bctx.globalCompositeOperation = 'destination-out';
+        bctx.fillStyle = 'rgba(0,0,0,.016)'; bctx.fillRect(0, 0, brush.width, brush.height);
+        bctx.globalCompositeOperation = 'source-over';
+      }
+
+      // Stipple shows on the right half, XOR wherever the brush has painted.
+      kctx.globalCompositeOperation = 'source-over';
+      kctx.clearRect(0, 0, key.width, key.height);
+      kctx.fillStyle = '#000'; kctx.fillRect(split / BS, 0, key.width, key.height);
+      kctx.globalCompositeOperation = 'xor';
+      kctx.drawImage(brush, 0, 0);
+
+      // Dither the brush's soft edge into grain, so strokes break up and heal like the print.
+      if (idle <= HEAL_MS) {
+        var kd = kctx.getImageData(0, 0, key.width, key.height), ka = kd.data;
+        for (var k = 0; k < keyNoise.length; k++) ka[k * 4 + 3] = ka[k * 4 + 3] > keyNoise[k] ? 255 : 0;
+        kctx.putImageData(kd, 0, 0);
+      }
+
+      // Photo wherever the key is empty, dots wherever it is set.
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      lctx.globalCompositeOperation = 'source-over';
+      lctx.clearRect(0, 0, layer.width, layer.height);
+      lctx.drawImage(photo, 0, 0);
+      lctx.globalCompositeOperation = 'destination-out';
+      lctx.imageSmoothingEnabled = false;
+      lctx.drawImage(key, 0, 0, layer.width, layer.height);
+      ctx.drawImage(layer, 0, 0);
+      stippleThrough(key, false);
+
+      if (brushRow) brushRow.classList.toggle('is-on', idle < 700);
+      if (visible && idle <= HEAL_MS + 100) queue();
+    }
+
+    function queue() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
+
+    // On desktop the text column sits over the right side, so the brush stays off it to keep copy readable.
+    function textEdge() { return W >= 900 ? W * 0.56 : W; }
+
+    function stamp(x, y) {
+      var r = BRUSH / BS, cx = x / BS, cy = y / BS;
+      var g = bctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+      g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(0.5, 'rgba(0,0,0,.9)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      bctx.fillStyle = g; bctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+      var edge = textEdge() / BS;
+      if (edge * BS < W) {
+        var fade = bctx.createLinearGradient(edge - 60 / BS, 0, edge, 0);
+        fade.addColorStop(0, 'rgba(0,0,0,0)'); fade.addColorStop(1, '#000');
+        bctx.globalCompositeOperation = 'destination-out';
+        bctx.fillStyle = fade; bctx.fillRect(edge - 60 / BS, 0, brush.width, brush.height);
+        bctx.globalCompositeOperation = 'source-over';
+      }
+    }
+
+    if (!reduced) {
+      section.addEventListener('pointermove', function (e) {
+        if (!introDone || !ready) return;
+        var r = stage.getBoundingClientRect();
+        var x = e.clientX - r.left, y = e.clientY - r.top;
+        if (y < 0 || y > r.height || x > textEdge()) { last = null; return; }
+        var now = performance.now();
+        if (last && now - last.t < 120) {
+          var dx = x - last.x, dy = y - last.y, steps = Math.ceil(Math.hypot(dx, dy) / (BRUSH * 0.3));
+          for (var k = 1; k <= steps; k++) stamp(last.x + dx * k / steps, last.y + dy * k / steps);
+        } else stamp(x, y);
+        last = { x: x, y: y, t: now };
+        lastPaint = now; queue();
+      });
+      section.addEventListener('pointerleave', function () { last = null; });
+    }
+
+    // Visitor tag follows the cursor over the portrait, like on the hero.
+    if (you && matchMedia('(pointer: fine)').matches) {
+      section.addEventListener('pointermove', function (e) {
+        var r = stage.getBoundingClientRect();
+        var x = e.clientX - r.left, y = e.clientY - r.top;
+        var inside = y >= 0 && y <= r.height && x <= textEdge();
+        you.style.opacity = inside ? 1 : 0;
+        if (inside) you.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      });
+      section.addEventListener('pointerleave', function () { you.style.opacity = 0; });
+    }
+
+    new MutationObserver(function () { if (ready) { buildStipple(); queue(); } })
+      .observe(root, { attributes: true, attributeFilter: ['class'] });
+
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+      if (visible && !introDone && !introStart && ready) introStart = performance.now();
+      if (visible) queue();
+    }, { threshold: 0.25 }).observe(stage);
+
+    // If the image loads after the stage is already on screen, start the intro then.
+    img.addEventListener('load', function () { if (visible && !introDone && !introStart) { introStart = performance.now(); queue(); } });
+
+    var resizeTimer;
+    addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () { build(); queue(); }, 150);
+    });
+  }());
+
+  // --- Dynamic copyright year ---
+  document.getElementById('copy-year').textContent = new Date().getFullYear();
+
+  </script>
+</body>
+</html>

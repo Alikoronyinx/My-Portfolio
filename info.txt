@@ -1,0 +1,10 @@
+email: alikoronyx@gmail.com 
+linkedin: https://www.linkedin.com/in/onyinyechi-alikor-334a831b5/
+behance: https://www.behance.net/onyinyechialikor
+cv: https://drive.google.com/file/d/1xRXorz7tOf1yr-cbv_f9tqcDHaSBpfkU/view?usp=sharing
+
+social: https://www.behance.net/gallery/250803019/Fictional-World-Web-App
+healthtech: https://www.behance.net/gallery/250802767/Clinical-Trial-Web-App
+edtech: https://www.behance.net/gallery/250802001/Skill-Exchange-App
+passforge: https://passforge-olive.vercel.app/
+
