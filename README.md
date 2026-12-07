@@ -2,7 +2,7 @@
 
 Portfolio website for Onyinyechi Alikor, a Product Designer focused on simple, human-centered digital experiences.
 
-The site is built around a **design-tool look**: a dark dot-grid canvas, cobalt accents, Figma-style selection frames, layer panels, prototype wires and a collaborator cursor. It has three pages at the repository root and is deployed on Vercel from `main`:
+The site is built around a **design-tool look**: a dark canvas, cobalt accents, Figma-style selection frames, layer panels, prototype wires and a collaborator cursor. It has three pages at the repository root and is deployed on Vercel from `main`:
 
 **Live:** https://my-portfolio-chi-six-38.vercel.app/
 
@@ -12,7 +12,7 @@ The site is built around a **design-tool look**: a dark dot-grid canvas, cobalt 
 
 | Path | What it is |
 |---|---|
-| `index.html` | **Home page** — hero, Selected Work, Design Process, Experience, Let's talk footer |
+| `index.html` | **Home page** — hero, Selected Work, Design Process, Let's talk footer |
 | `about.html` | **About page** — quiet editorial layout: pinned portrait, About, Experience, Skills, Get in Touch |
 | `contact.html` | **Contact page** — opened by every "Let's talk" / "Contact" link |
 | `image.png` | Illustrated portrait used in the hero |
@@ -46,18 +46,19 @@ No build step — open the HTML files in a browser or serve the folder locally.
 ### Shared across all three pages
 
 - **Floating toolbar nav** — "OA" file-style brand, text-only Work / About / Process / Contact tabs with a sliding cobalt highlight, Résumé link, theme toggle and a **Let's talk** button. The current page's tab is highlighted. All "Let's talk" and "Contact" links open `contact.html`.
-- **Design-tool language** — dot-grid canvas backgrounds, soft cobalt glow, film-grain overlay, Inter Tight headlines, mono labels, Figma-style selection frames with corner handles.
+- **Design-tool language** — dark backgrounds with a soft cobalt glow (the contact page keeps a dot-grid canvas), film-grain overlay, Inter Tight headlines, mono labels, Figma-style selection frames with corner handles.
 - **Dark / light mode** — saved in `localStorage` (`theme`). Light mode uses a cream canvas with white cards and deeper accent colours for readable contrast.
 - **Let's talk + footer** (always dark, both themes) — huge white headline "Let's create meaningful experiences together." with the **Let's talk** button pinned on the right; name, role and an "Open to new projects" badge; `/navigate to` and `/find me` link columns; a giant slow-scrolling marquee line (pauses on hover); bottom bar with credit, © year and social icons. Divider lines run the full width of the screen.
 - **Responsive** — tested at desktop, tablet and 375 px phone width with no horizontal scrolling. Motion is reduced for visitors who prefer reduced motion.
 
 ### Home page — `index.html`
 
-1. **Hero** — the giant speckled name "ONYINYECHI / ALIKOR" inside a cobalt selection frame, the illustrated portrait, a drifting "Onyinyechi" collaborator cursor, a "You 👋" tag that follows the visitor's mouse, a colour-fill swatch, a typed rotating tagline, an auto-cycling **Layers** panel (what I do) and a "Now playing" toggle. Gentle parallax on mouse move.
+1. **Hero** — the giant speckled name "ONYINYECHI / ALIKOR" inside a cobalt selection frame, the illustrated portrait, a drifting "Onyinyechi" collaborator cursor, a "You 👋" tag that follows the visitor's mouse, a typed rotating tagline, an auto-cycling **Layers** panel (what I do) and a "Now playing" toggle. Gentle parallax on mouse move.
 2. **Selected Work — "Projects that tell a story."** — five stacked cards that stick below the nav. As each new card slides over, the older ones shrink slightly and lift so their top edges stay visible as a layered deck. Transform-only, eased per frame for smooth scrolling. Cards are the site's light black (`#16151e`) in dark mode and white in light mode, with two-tone titles (project name + grey category), description, role/duration tags and a button.
-3. **Design Process — "From idea to execution."** — a **prototype flow** on the design canvas. The section pins and scrolling pans sideways across five frames (Discovery, Flows, Wireframes, Prototyping, Testing). Curved cobalt wires draw in between frames, the "Onyinyechi" cursor rides along the wire, and the centred frame gets a selection box with a "02 / 05" badge. A floating player bar shows the current step, with previous/next buttons and dots that jump to any step. Frames stack vertically with dashed connectors on phones.
-4. **Experience — "Flow 2"** — continues the process canvas. A vertical cobalt rail draws down as you scroll with the cursor riding its tip; each role (Product Designer, Design Practice) is a frame card that gets a branch and selection box when reached; the rail ends at a "What's next? Let's talk →" link. Achievements & Certifications appear as a Figma-style **Assets** panel that stays in view beside the timeline on desktop.
-5. **Let's talk + footer** (see above).
+3. **Design Process — "From idea to execution."** — a **prototype flow** on a plain dark background with a soft cobalt glow. The section pins and scrolling pans sideways across five frames (Discovery, Flows, Wireframes, Prototyping, Testing). Curved cobalt wires draw in between frames, the "Onyinyechi" cursor rides along the wire, and the centred frame gets a selection box with a "02 / 05" badge. A floating player bar shows the current step, with previous/next buttons and dots that jump to any step. Frames stack vertically with dashed connectors on phones.
+4. **Let's talk + footer** (see above).
+
+Experience lives on the About page only.
 
 BeSafr's "View case study" still opens the internal case-study modal.
 
@@ -187,7 +188,7 @@ Opening the files directly also works in most browsers, but a local server avoid
 | About text, experience, skills | `.ab-copy` in `about.html` |
 | Project cards | `.stk-card` articles in `index.html` |
 | Process steps | `.pf-frame` articles in `index.html` |
-| Experience roles / achievements | `.xp-item` articles and `.xp-panel` in `index.html` |
+| Experience roles | `.ab-list` in `about.html` |
 | Contact links | `.ct-links` in `contact.html` and the `.lt` footer on each page |
 | Accent colour | Search `#4a63f0` (cobalt) and the `cobalt` Tailwind colours |
 | Fonts | Google Fonts link and Tailwind `fontFamily` config in each page's `<head>` |

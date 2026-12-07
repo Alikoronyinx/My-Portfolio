@@ -163,13 +163,6 @@
         radial-gradient(ellipse 36% 30% at 88% 4%, rgba(56,189,248,0.03) 0%, transparent 48%),
         var(--bg);
     }
-    /* Experience */
-    #experience {
-      background:
-        radial-gradient(ellipse 48% 50% at -4% 52%, rgba(167,139,250,0.04) 0%, transparent 55%),
-        radial-gradient(ellipse 42% 36% at 102% 24%, rgba(99,102,241,0.03) 0%, transparent 50%),
-        var(--bg);
-    }
     /* Contact */
     #contact {
       background:
@@ -338,12 +331,6 @@
       background:
         radial-gradient(ellipse 72% 52% at 50% 115%, rgba(99,102,241,0.05) 0%, transparent 58%),
         radial-gradient(ellipse 36% 30% at 88% 4%, rgba(56,189,248,0.03) 0%, transparent 48%),
-        var(--bg);
-    }
-    html.light #experience {
-      background:
-        radial-gradient(ellipse 48% 50% at -4% 52%, rgba(167,139,250,0.04) 0%, transparent 55%),
-        radial-gradient(ellipse 42% 36% at 102% 24%, rgba(99,102,241,0.03) 0%, transparent 50%),
         var(--bg);
     }
     html.light #contact {
@@ -572,66 +559,6 @@
     /* Tie the ported sections to the new hero's type + colour */
     main section:not(#hero) h2, footer .grad { font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif; letter-spacing: -.035em; }
     .grad { background: linear-gradient(135deg, #a9b6ff 0%, #6b80ff 45%, #4a63f0 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-    /* ══ EXPERIENCE: Flow 2, continuing the process canvas ══ */
-    #experience.xp { position: relative; isolation: isolate; overflow: hidden; padding: 0; background: var(--bg); }
-    .xp-glow { position: absolute; z-index: -1; left: 30%; top: 40%; width: 70vh; height: 70vh; border-radius: 50%; background: rgba(47,71,214,.16); filter: blur(110px); transform: translate(-50%,-50%); pointer-events: none; }
-    .xp-wrap { max-width: 80rem; margin: 0 auto; padding: clamp(80px, 9vw, 120px) 20px clamp(96px, 10vw, 140px); }
-    .xp-head { margin-bottom: clamp(44px, 6vw, 72px); }
-    .xp-grid { display: grid; grid-template-columns: 1fr; gap: 48px; align-items: start; }
-
-    .xp-flow { position: relative; padding-left: 56px; display: flex; flex-direction: column; gap: 44px; }
-    .xp-wires { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
-    .xp-flowtag { margin-left: -40px; width: fit-content; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; }
-    .xp-item { position: relative; }
-    .xp-body { padding: 22px 16px 24px; }
-    .xp-body .pf-sub { margin-top: 0; }
-    .xp-item.is-active .pf-sel { opacity: 1; }
-    .xp-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 8px 0; }
-    .xp-tags span { padding: 4px 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--soft); font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; color: var(--muted); }
-
-    .xp-end { width: fit-content; display: inline-flex; align-items: center; gap: 10px; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); font-size: 13px; color: var(--muted); text-decoration: none; transition: border-color .25s, color .25s, gap .25s; }
-    .xp-end b { color: var(--ink); font-weight: 700; }
-    .xp-end i { width: 8px; height: 8px; border-radius: 50%; background: #4a63f0; box-shadow: 0 0 0 4px rgba(74,99,240,.22); animation: pfPulse 1.8s ease-in-out infinite; }
-    .xp-end:hover { gap: 14px; border-color: #4a63f0; color: var(--ink); }
-
-    .xp-node { fill: var(--bg); stroke: rgba(107,128,255,.55); stroke-width: 2; transition: fill .3s, stroke .3s; }
-    .xp-node.is-on { fill: #4a63f0; stroke: #6b80ff; }
-    .xp-branch { fill: none; stroke: #6b80ff; stroke-width: 2; stroke-linecap: round; transition: stroke-dashoffset .45s cubic-bezier(.4,0,.2,1); }
-    html.light .xp-branch { stroke: #2f47d6; }
-    .xp-cursor { display: none; }
-
-    /* Assets panel, mirroring the hero's Layers panel */
-    .xp-panel { overflow: hidden; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); box-shadow: 0 30px 60px -24px rgba(0,0,0,.6); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
-    html.light .xp-panel { background: #fff; box-shadow: 0 24px 50px -26px rgba(21,20,26,.28); }
-    .xp-panel header, .xp-panel footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; font-size: 13px; font-weight: 700; color: var(--ink); }
-    .xp-panel header { border-bottom: 1px solid var(--line); }
-    .xp-panel footer { border-top: 1px solid var(--line); font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; font-weight: 500; color: var(--muted); }
-    .xp-panel em { font-style: normal; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; font-weight: 500; color: var(--muted); }
-    .xp-panel ul { list-style: none; margin: 0; padding: 8px; }
-    .xp-asset { display: flex; align-items: flex-start; gap: 12px; padding: 12px 10px; border-radius: 10px; color: var(--ink); text-decoration: none; transition: background .2s; }
-    .xp-asset:hover { background: var(--soft); }
-    .xp-ico { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: 8px; background: rgba(74,99,240,.16); color: #8ea0ff; }
-    .xp-ico-amber { background: rgba(245,158,11,.16); color: #fbbf24; }
-    .xp-ico-purple { background: rgba(168,85,247,.16); color: #c084fc; }
-    html.light .xp-ico { color: #2f47d6; }
-    html.light .xp-ico-amber { color: #b45309; }
-    html.light .xp-ico-purple { color: #7e22ce; }
-    .xp-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-    .xp-txt b { font-size: 14px; font-weight: 700; }
-    .xp-txt small { font-size: 12.5px; line-height: 1.45; color: var(--muted); }
-    .xp-arrow { margin-left: auto; margin-top: 4px; flex: none; color: var(--muted); transition: transform .25s, color .25s; }
-    .xp-asset:hover .xp-arrow { color: var(--ink); transform: translate(2px,-2px); }
-
-    @media (min-width: 768px) {
-      .xp-wrap { padding-left: 32px; padding-right: 32px; }
-      .xp-cursor { display: block; }
-    }
-    @media (min-width: 1024px) {
-      .xp-grid { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(48px, 6vw, 96px); }
-      .xp-flow { gap: 64px; padding-left: 72px; }
-      .xp-flowtag { margin-left: -52px; }
-      .xp-assets { position: sticky; top: 120px; }
-    }
     /* ══ LET'S TALK + FOOTER (always dark, in both themes) ══ */
     .lt {
       --ink: #f4f3f7; --muted: rgba(244,243,247,.62); --line: rgba(255,255,255,.1); --soft: rgba(255,255,255,.07);
@@ -1020,85 +947,6 @@
 
 
 
-<!-- ═══════════════ EXPERIENCE: Flow 2 on the same design canvas ═══════════════ -->
-<section id="experience" class="xp">
-  <div class="xp-glow" aria-hidden="true"></div>
-
-  <div class="xp-wrap">
-    <header class="xp-head">
-      <span class="pf-kicker">Experience</span>
-      <h2 class="pf-h2">Building expertise,<br><span class="speckle name-accent">one challenge at a time.</span></h2>
-    </header>
-
-    <div class="xp-grid">
-      <!-- Timeline as a flow: a rail that draws down as you scroll -->
-      <div class="xp-flow" id="xpFlow">
-        <svg class="xp-wires" id="xpWires" aria-hidden="true"></svg>
-        <span class="pf-flow xp-flowtag"><svg width="8" height="8" viewBox="0 0 10 10" fill="currentColor"><path d="M2 1l7 4-7 4z"/></svg>Flow 2 · Experience</span>
-
-        <article class="xp-item">
-          <div class="pf-label"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3.5 1v10M8.5 1v10M1 3.5h10M1 8.5h10"/></svg>2022 — Present</div>
-          <div class="pf-body xp-body">
-            <span class="pf-sub">Freelance · 3+ Years</span>
-            <h3 class="pf-title">Product Designer</h3>
-            <p class="pf-desc">Designing end-to-end digital products across safety, health tech, ed-tech, and event tech — from discovery research to high-fidelity delivery with real-world impact.</p>
-            <div class="xp-tags"><span>UX Research</span><span>Product Design</span><span>Prototyping</span><span>Figma</span></div>
-            <div class="pf-sel" aria-hidden="true"><span class="handle -left-[5px] -top-[5px]"></span><span class="handle -right-[5px] -top-[5px]"></span><span class="handle -bottom-[5px] -left-[5px]"></span><span class="handle -bottom-[5px] -right-[5px]"></span><span class="pf-badge">Now</span></div>
-          </div>
-        </article>
-
-        <article class="xp-item">
-          <div class="pf-label"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3.5 1v10M8.5 1v10M1 3.5h10M1 8.5h10"/></svg>2024 — 2025</div>
-          <div class="pf-body xp-body">
-            <span class="pf-sub">Self-directed Learning</span>
-            <h3 class="pf-title">Design Practice</h3>
-            <p class="pf-desc">Built foundational design skills through UI challenges, design sprints, community critiques, and personal concept explorations.</p>
-            <div class="xp-tags"><span>UI Challenges</span><span>Design Sprints</span></div>
-            <div class="pf-sel" aria-hidden="true"><span class="handle -left-[5px] -top-[5px]"></span><span class="handle -right-[5px] -top-[5px]"></span><span class="handle -bottom-[5px] -left-[5px]"></span><span class="handle -bottom-[5px] -right-[5px]"></span><span class="pf-badge">2024–25</span></div>
-          </div>
-        </article>
-
-        <a class="xp-end" href="contact.html"><i></i>What's next? <b>Let's talk</b>
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-
-        <div class="pf-cursor xp-cursor" id="xpCursor" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 20 20"><path d="M2 2l6 16 2.3-6.7L17 9z" fill="#4a63f0" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
-          <span>Onyinyechi</span>
-        </div>
-      </div>
-
-      <!-- Achievements as a Figma-style assets panel -->
-      <aside class="xp-assets" aria-labelledby="xpAssetsTitle">
-        <div class="xp-panel">
-          <header><span id="xpAssetsTitle">Achievements &amp; Certifications</span><em>assets</em></header>
-          <ul>
-            <li>
-              <a class="xp-asset" href="https://passforge-olive.vercel.app/" target="_blank" rel="noopener noreferrer">
-                <span class="xp-ico xp-ico-amber"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></span>
-                <span class="xp-txt"><b>PassForge — Live App</b><small>Event ticketing web app shipped and deployed</small></span>
-                <svg class="xp-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-              </a>
-            </li>
-            <li>
-              <div class="xp-asset">
-                <span class="xp-ico xp-ico-purple"><svg width="13" height="13" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 1 11 6 6 11 1 6z"/></svg></span>
-                <span class="xp-txt"><b>UX Design Fundamentals</b><small>Design thinking, research methods, and prototyping principles</small></span>
-              </div>
-            </li>
-            <li>
-              <div class="xp-asset">
-                <span class="xp-ico"><svg width="13" height="13" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 1 11 6 6 11 1 6z"/></svg></span>
-                <span class="xp-txt"><b>Figma Advanced Proficiency</b><small>Components, variables, auto layout, and interactive prototyping</small></span>
-              </div>
-            </li>
-          </ul>
-          <footer><span>3 components</span><span>Updated 2026</span></footer>
-        </div>
-      </aside>
-    </div>
-  </div>
-</section>
 
 
   </main>
@@ -1427,95 +1275,6 @@
 
 
 
-  // --- Experience: Flow 2. A rail draws down as you scroll, branching into each role,
-  //     with the collaborator cursor riding the tip. ---
-  (function () {
-    var flow = document.getElementById('xpFlow');
-    if (!flow) return;
-    var svg = document.getElementById('xpWires');
-    var cursor = document.getElementById('xpCursor');
-    var items = [].slice.call(flow.querySelectorAll('.xp-item'));
-    var tag = flow.querySelector('.xp-flowtag'), end = flow.querySelector('.xp-end');
-    var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var NS = 'http://www.w3.org/2000/svg';
-    var railX = 0, railTop = 0, railLen = 0, live = null, nodes = [], cur = 0, running = false;
-
-    function el(tag, attrs) {
-      var n = document.createElementNS(NS, tag);
-      for (var k in attrs) n.setAttribute(k, attrs[k]);
-      return n;
-    }
-
-    function layout() {
-      svg.innerHTML = ''; nodes = [];
-      var fr = flow.getBoundingClientRect();
-      railX = Math.round(parseFloat(getComputedStyle(flow).paddingLeft) / 2);
-      var tr = tag.getBoundingClientRect(), er = end.getBoundingClientRect();
-      railTop = tr.bottom - fr.top + 6;
-      var railEnd = er.top - fr.top + er.height / 2;
-      railLen = Math.max(0, railEnd - railTop);
-      svg.setAttribute('width', fr.width); svg.setAttribute('height', fr.height);
-
-      var d = 'M' + railX + ' ' + railTop + ' V' + railEnd;
-      svg.appendChild(el('path', { d: d, 'class': 'pf-wire-base' }));
-      live = el('path', { d: d, 'class': 'pf-wire-live' });
-      live.style.strokeDasharray = railLen;
-      svg.appendChild(live);
-      svg.appendChild(el('circle', { cx: railX, cy: railTop, r: 4.5, 'class': 'pf-wire-dot' }));
-
-      items.concat([end]).forEach(function (item, i) {
-        var box = (item.querySelector('.pf-body') || item).getBoundingClientRect();
-        var y = (item === end ? box.top + box.height / 2 : box.top + 34) - fr.top;
-        var x2 = box.left - fr.left - 6;
-        var branch = null;
-        if (x2 > railX + 8) {
-          var mid = railX + (x2 - railX) * 0.5;
-          branch = el('path', { d: 'M' + railX + ' ' + y + ' C' + mid + ' ' + y + ' ' + mid + ' ' + y + ' ' + x2 + ' ' + y, 'class': 'xp-branch' });
-          svg.appendChild(branch);
-          var bl = x2 - railX;
-          branch.style.strokeDasharray = bl; branch.style.strokeDashoffset = bl;
-          branch._len = bl;
-        }
-        var node = el('circle', { cx: railX, cy: y, r: 6, 'class': 'xp-node' });
-        svg.appendChild(node);
-        nodes.push({ y: y - railTop, node: node, branch: branch, item: item.classList.contains('xp-item') ? item : null });
-      });
-      cur = target();
-    }
-
-    function target() {
-      var fr = flow.getBoundingClientRect();
-      var tip = innerHeight * 0.58 - (fr.top + railTop);
-      return Math.min(railLen, Math.max(0, tip));
-    }
-
-    function frame() {
-      var goal = target();
-      cur = reduced ? goal : cur + (goal - cur) * 0.16;
-      if (Math.abs(goal - cur) < 0.4) cur = goal;
-      if (live) live.style.strokeDashoffset = (railLen - cur).toFixed(1);
-      cursor.style.transform = 'translate3d(' + (railX - 2) + 'px,' + (railTop + cur - 2).toFixed(1) + 'px,0)';
-
-      var activeIdx = -1;
-      nodes.forEach(function (n, i) {
-        var on = cur >= n.y - 1;
-        n.node.classList.toggle('is-on', on);
-        if (n.branch) n.branch.style.strokeDashoffset = on ? 0 : n.branch._len;
-        if (on && n.item) activeIdx = i;
-      });
-      items.forEach(function (it, i) { it.classList.toggle('is-active', i === activeIdx); });
-
-      if (cur !== goal) requestAnimationFrame(frame); else running = false;
-    }
-
-    function kick() { if (!running) { running = true; requestAnimationFrame(frame); } }
-    var resizeTimer;
-    function relayout() { layout(); kick(); }
-    addEventListener('scroll', kick, { passive: true });
-    addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(relayout, 120); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
-    relayout();
-  }());
   // --- Projects: stacked deck. Older cards shrink and lift a little as each new card slides over,
   //     leaving their top edges visible. Transform-only and eased per frame, so it glides. ---
   (function () {
