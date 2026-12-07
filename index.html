@@ -605,7 +605,7 @@
     }
     /* ══ HERO: "Design Ideas" sticky note ══ */
     .note {
-      position: relative; width: 11.5rem; padding: 30px 18px 20px; text-align: center;
+      position: relative; width: 13.5rem; padding: 26px 18px 18px; text-align: center;
       background: linear-gradient(170deg, #fffaf0 0%, #f6eedd 100%);
       border-radius: 6px 6px 12px 4px; color: #1f2a72;
       box-shadow: 0 26px 44px -16px rgba(0,0,0,.6), 0 2px 6px rgba(0,0,0,.12);
@@ -618,9 +618,13 @@
       clip-path: polygon(3% 0, 97% 0, 100% 20%, 96% 40%, 100% 60%, 96% 80%, 100% 100%, 3% 100%, 0 80%, 4% 60%, 0 40%, 4% 20%);
       box-shadow: 0 2px 4px rgba(0,0,0,.15);
     }
-    .note-bulb { display: block; width: 62px; height: 62px; margin: 0 auto 4px; }
-    .note-text { font-family: Caveat, "Segoe Print", "Comic Sans MS", cursive; font-weight: 700; font-size: 40px; line-height: .92; letter-spacing: .01em; color: #1f2a72; }
-    .note-line { display: block; width: 80%; height: 10px; margin: 6px auto 0; }
+    .note-bulb { display: block; width: 46px; height: 46px; margin: 0 auto 2px; }
+    .note-text { font-family: Caveat, "Segoe Print", "Comic Sans MS", cursive; font-weight: 700; font-size: 34px; line-height: 1; letter-spacing: .01em; color: #1f2a72; }
+    .note-line { display: block; width: 78%; height: 10px; margin: 4px auto 0; }
+    .note-list { list-style: none; margin: 12px 0 0; padding: 0; text-align: left; font-family: Caveat, "Segoe Print", "Comic Sans MS", cursive; font-weight: 700; font-size: 22px; line-height: 1.1; color: #1f2a72; }
+    .note-list li { display: flex; align-items: center; gap: 8px; padding: 2px 6px; border-radius: 3px; cursor: default; background: linear-gradient(transparent 42%, rgba(252,211,77,0) 42%, rgba(252,211,77,0) 94%, transparent 94%); transition: background .45s ease; }
+    .note-list li.is-on { background: linear-gradient(transparent 42%, rgba(252,211,77,.8) 42%, rgba(252,211,77,.8) 94%, transparent 94%); }
+    .note-list svg { width: 13px; height: 13px; flex: none; fill: none; stroke: #1f2a72; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
     .note-arrow { position: absolute; left: -62px; top: -36px; width: 66px; height: 50px; color: var(--ink); opacity: .75; transform: rotate(6deg); pointer-events: none; }
   </style>
 </head>
@@ -757,10 +761,17 @@
             <path d="M27 35c2 3 3 5 5 5s3-2 5-5" fill="none" stroke="#1f2a72" stroke-width="2.2" stroke-linecap="round"/>
             <path d="M26 53h12M27 57h10M29 61h6" fill="none" stroke="#1f2a72" stroke-width="2.6" stroke-linecap="round"/>
           </svg>
-          <p class="note-text">Design<br>Ideas</p>
+          <p class="note-text">Design Ideas</p>
           <svg class="note-line" viewBox="0 0 120 12" aria-hidden="true">
             <path d="M4 8c19-4 38-5 57-3 19 2 35 2 55-2" fill="none" stroke="#1f2a72" stroke-width="2.6" stroke-linecap="round"/>
           </svg>
+          <ul class="note-list" aria-label="What I do">
+            <li data-note-item><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5l3.5 3.5L14 3"/></svg>Product Design</li>
+            <li data-note-item><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5l3.5 3.5L14 3"/></svg>UX Research</li>
+            <li data-note-item><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5l3.5 3.5L14 3"/></svg>Design Systems</li>
+            <li data-note-item><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5l3.5 3.5L14 3"/></svg>Interaction Design</li>
+            <li data-note-item><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5l3.5 3.5L14 3"/></svg>Prototyping</li>
+          </ul>
         </div>
       </aside>
 
@@ -1073,6 +1084,15 @@
       }
     }
     typeLoop();
+
+    // Sticky note: a highlighter swipe moves down the what-I-do list; hovering picks an item
+    const noteItems = [...document.querySelectorAll('[data-note-item]')];
+    let noteActive = 0, noteHover = false;
+    const markNote = (i) => noteItems.forEach((el, j) => el.classList.toggle('is-on', i === j));
+    markNote(0);
+    noteItems.forEach((el, i) => el.addEventListener('mouseenter', () => { noteHover = true; noteActive = i; markNote(i); }));
+    noteItems[0]?.parentElement.addEventListener('mouseleave', () => (noteHover = false));
+    if (!reduceMotion) setInterval(() => { if (!noteHover) markNote((noteActive = (noteActive + 1) % noteItems.length)); }, 2200);
 
     // Visitor cursor tag + gentle parallax on the canvas objects
     const you = document.getElementById('youCursor');
