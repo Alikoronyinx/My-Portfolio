@@ -2,7 +2,7 @@
 
 Portfolio website for Onyinyechi Alikor, a Product Designer focused on simple, human-centered digital experiences.
 
-The site is built around a **design-tool look**: a dark canvas, cobalt accents, Figma-style selection frames, layer panels, prototype wires and a collaborator cursor. It has three pages at the repository root and is deployed on Vercel from `main`:
+The site is built around a **design-tool look**: a dark canvas, cobalt accents, Figma-style selection frames, a hand-drawn sticky note, prototype wires and a collaborator cursor. It has three pages at the repository root and is deployed on Vercel from `main`:
 
 **Live:** https://my-portfolio-chi-six-38.vercel.app/
 
@@ -12,7 +12,7 @@ The site is built around a **design-tool look**: a dark canvas, cobalt accents, 
 
 | Path | What it is |
 |---|---|
-| `index.html` | **Home page** — hero, Selected Work, Design Process, Let's talk footer |
+| `index.html` | **Home page** — hero, Selected Work, Design Process, Testimonials, Let's talk footer |
 | `about.html` | **About page** — quiet editorial layout: pinned portrait, About, Experience, Skills, Get in Touch |
 | `contact.html` | **Contact page** — opened by every "Let's talk" / "Contact" link |
 | `image.png` | Illustrated portrait used in the hero |
@@ -32,7 +32,7 @@ The site is built around a **design-tool look**: a dark canvas, cobalt accents, 
 |---|---|
 | **HTML5** | Semantic structure & SEO meta tags |
 | **Tailwind CSS** (CDN, 3.4.17) | Utility styling, cobalt / tang colour tokens |
-| **Google Fonts** | Inter Tight (display), Manrope (body), JetBrains Mono (labels), Fraunces |
+| **Google Fonts** | Inter Tight (display), Manrope (body), JetBrains Mono (labels), Caveat (handwritten sticky note), Fraunces |
 | **Lucide Icons** (CDN, 0.460.0) | A few UI icons |
 | **Vanilla JS** | All animations, theme toggle, mobile menu, modal, copy-email button |
 | **React / Next.js + Framer Motion** | `components/` — reusable sections for a Next.js app |
@@ -45,7 +45,7 @@ No build step — open the HTML files in a browser or serve the folder locally.
 
 ### Shared across all three pages
 
-- **Floating toolbar nav** — "OA" file-style brand, text-only Work / About / Process / Contact tabs with a sliding cobalt highlight, Résumé link, theme toggle and a **Let's talk** button. The current page's tab is highlighted. All "Let's talk" and "Contact" links open `contact.html`.
+- **Floating toolbar nav** — a round "OA" badge as the logo (links home), text-only Work / About / Process / Contact tabs with a sliding cobalt highlight, Résumé link, theme toggle and a **Let's talk** button. The current page's tab is highlighted. All "Let's talk" and "Contact" links open `contact.html`.
 - **Design-tool language** — dark backgrounds with a soft cobalt glow, film-grain overlay, Inter Tight headlines, mono labels, Figma-style selection frames with corner handles.
 - **Dark / light mode** — saved in `localStorage` (`theme`). Light mode uses a cream canvas with white cards and deeper accent colours for readable contrast.
 - **Let's talk + footer** (always dark, both themes) — huge white headline "Let's create meaningful experiences together." with the **Let's talk** button pinned on the right; name, role and an "Open to new projects" badge; `/navigate to` and `/find me` link columns; a giant slow-scrolling marquee line (pauses on hover); bottom bar with credit, © year and social icons. Divider lines run the full width of the screen.
@@ -53,10 +53,12 @@ No build step — open the HTML files in a browser or serve the folder locally.
 
 ### Home page — `index.html`
 
-1. **Hero** — the giant speckled name "ONYINYECHI / ALIKOR" inside a cobalt selection frame, the illustrated portrait, a drifting "Onyinyechi" collaborator cursor, a "You 👋" tag that follows the visitor's mouse, a typed rotating tagline, an auto-cycling **Layers** panel (what I do) and a "Now playing" toggle. Gentle parallax on mouse move.
+1. **Hero** — on a plain dark background with a cobalt glow: the giant speckled name "ONYINYECHI / ALIKOR" inside a cobalt selection frame with a "Product Designer" badge, the illustrated portrait, a drifting "Onyinyechi" collaborator cursor, a "You 👋" tag that follows the visitor's mouse, a typed rotating tagline, a **"What I Do" sticky note** and a "Now playing" toggle. Gentle parallax on mouse move.
+   - **Sticky note** (wider screens) — tilted cream paper with pink torn tape, a curved doodle arrow, a hand-drawn lightbulb and the handwritten title "What I Do" (Caveat) with a scribbled underline, then a ticked checklist: Product Design, UX Research, Design Systems, Interaction Design, Prototyping. A yellow highlighter swipe moves down the list every 2.2 s; hovering an item highlights it; it stays still with reduced motion. The note straightens and lifts on hover.
 2. **Selected Work — "Projects that tell a story."** — five stacked cards that stick below the nav. As each new card slides over, the older ones shrink slightly and lift so their top edges stay visible as a layered deck. Transform-only, eased per frame for smooth scrolling. Cards are the site's light black (`#16151e`) in dark mode and white in light mode, with two-tone titles (project name + grey category), description, role/duration tags and a button.
 3. **Design Process — "From idea to execution."** — a **prototype flow** on a plain dark background with a soft cobalt glow. The section pins and scrolling pans sideways across five frames (Discovery, Flows, Wireframes, Prototyping, Testing). Curved cobalt wires draw in between frames, the "Onyinyechi" cursor rides along the wire, and the centred frame gets a selection box with a "02 / 05" badge. A floating player bar shows the current step, with previous/next buttons and dots that jump to any step. Frames stack vertically with dashed connectors on phones.
-4. **Let's talk + footer** (see above).
+4. **Testimonials — "Kind words, from people I've worked with."** — a large quote mark and "What people are saying" with ← progress bar → controls on the left; speech-bubble cards on the right with the person's name and job title below (no photos): Inaingo Spiff, Product Owner, and Collins, Back-end Developer. Cards slide sideways on narrow screens; the arrows dim when everything fits.
+5. **Let's talk + footer** (see above).
 
 Experience lives on the About page only.
 
@@ -68,7 +70,7 @@ A calm, editorial page (inspired by stevenatallah.com/about) with no animation:
 
 - **Pinned portrait** — on desktop the portrait sits on the left and stays in place while the text scrolls on the right; on phones the photo sits above the text.
 - **Light-weight headings** — "About", "Experience", "Skills" and "Get in Touch" in Manrope 300.
-- **About** — three long-form paragraphs from the existing About copy.
+- **About** — six short paragraphs: why design, starting with users, what I design today and what I'm looking for, curiosity outside design (technology, AI tools, new ideas), always learning, and "At the heart of it, I'm someone who loves making things work better for people."
 - **Experience** — rows separated by fine lines: company and role on the left, dates on the right (Freelance · Product Designer · 2022 – Present; Self-directed Learning · Design Practice · 2024 – 2025).
 - **Skills** — one quiet dot-separated line.
 - **Get in Touch** — availability line with underlined email and résumé links.
@@ -184,6 +186,8 @@ Opening the files directly also works in most browsers, but a local server avoid
 |---|---|
 | Name in the hero | `#heroName` in `index.html` |
 | Hero illustration | Replace `image.png` |
+| "What I Do" sticky note | `.note` in `index.html` (items are the `data-note-item` list entries) |
+| Testimonials | `.tm-card` figures in `index.html` (quote, name and job title) |
 | About portrait | Replace `images/myimage.jpeg` (cropping is set by `object-position` on `.ab-photo img` in `about.html`) |
 | About text, experience, skills | `.ab-copy` in `about.html` |
 | Project cards | `.stk-card` articles in `index.html` |
