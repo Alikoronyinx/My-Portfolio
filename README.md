@@ -46,7 +46,7 @@ No build step — open the HTML files in a browser or serve the folder locally.
 ### Shared across all three pages
 
 - **Floating toolbar nav** — "OA" file-style brand, text-only Work / About / Process / Contact tabs with a sliding cobalt highlight, Résumé link, theme toggle and a **Let's talk** button. The current page's tab is highlighted. All "Let's talk" and "Contact" links open `contact.html`.
-- **Design-tool language** — dark backgrounds with a soft cobalt glow (the contact page keeps a dot-grid canvas), film-grain overlay, Inter Tight headlines, mono labels, Figma-style selection frames with corner handles.
+- **Design-tool language** — dark backgrounds with a soft cobalt glow, film-grain overlay, Inter Tight headlines, mono labels, Figma-style selection frames with corner handles.
 - **Dark / light mode** — saved in `localStorage` (`theme`). Light mode uses a cream canvas with white cards and deeper accent colours for readable contrast.
 - **Let's talk + footer** (always dark, both themes) — huge white headline "Let's create meaningful experiences together." with the **Let's talk** button pinned on the right; name, role and an "Open to new projects" badge; `/navigate to` and `/find me` link columns; a giant slow-scrolling marquee line (pauses on hover); bottom bar with credit, © year and social icons. Divider lines run the full width of the screen.
 - **Responsive** — tested at desktop, tablet and 375 px phone width with no horizontal scrolling. Motion is reduced for visitors who prefer reduced motion.
@@ -76,7 +76,7 @@ A calm, editorial page (inspired by stevenatallah.com/about) with no animation:
 
 ### Contact page — `contact.html`
 
-- Headline "Got a problem worth solving? Let's design it." in a single colour (black in light mode, white in dark mode), availability line and "Open to new projects" badge on the dot-grid canvas.
+- Headline "Got a problem worth solving? Let's design it." in a single colour (black in light mode, white in dark mode), availability line and "Open to new projects" badge over a soft cobalt glow.
 - **Contact card** — a "Start here" panel with **View résumé** and **Get to know me** buttons, and rows for **Send an email**, **LinkedIn**, **Behance** and **Copy my email** (copies the address and shows "Copied to clipboard ✓").
 - Ends with the shared Let's talk + footer; on this page its button opens an email.
 
