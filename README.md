@@ -2,7 +2,9 @@
 
 Portfolio website for Onyinyechi Alikor, a Product Designer focused on simple, human-centered digital experiences.
 
-The site is being rebuilt around a **design-tool look**: a dark dot-grid canvas, cobalt accents, Figma-style selection frames, layer panels, prototype wires and a collaborator cursor. The new version lives in the [`new/`](new/) folder as three pages. The previous single-page version is still at the root `index.html`.
+The site is built around a **design-tool look**: a dark dot-grid canvas, cobalt accents, Figma-style selection frames, layer panels, prototype wires and a collaborator cursor. It has three pages at the repository root and is deployed on Vercel from `main`:
+
+**Live:** https://my-portfolio-chi-six-38.vercel.app/
 
 ---
 
@@ -10,14 +12,14 @@ The site is being rebuilt around a **design-tool look**: a dark dot-grid canvas,
 
 | Path | What it is |
 |---|---|
-| `new/index.html` | **New home page** — hero, Selected Work, Design Process, Experience, Let's talk footer |
-| `new/about.html` | **New About page** — quiet editorial layout: pinned portrait, About, Experience, Skills, Get in Touch |
-| `new/contact.html` | **New Contact page** — opened by every "Let's talk" / "Contact" link |
-| `new/image.png` | Illustrated portrait used in the new hero |
-| `new/index-old.html`, `new/image-old.png` | Earlier drafts of the new hero, kept for reference |
-| `index.html` | Previous single-page portfolio (still the root page) |
+| `index.html` | **Home page** — hero, Selected Work, Design Process, Experience, Let's talk footer |
+| `about.html` | **About page** — quiet editorial layout: pinned portrait, About, Experience, Skills, Get in Touch |
+| `contact.html` | **Contact page** — opened by every "Let's talk" / "Contact" link |
+| `image.png` | Illustrated portrait used in the hero |
+| `images/` | Project, process and portrait images |
+| `old/index.html` | Previous single-page portfolio, kept as a backup (live at `/old/`) |
+| `new/index-old.html`, `new/image-old.png` | Earlier drafts of the hero, kept for reference |
 | `reference.html` | Older copy of the portfolio page, kept for reference |
-| `images/` | Shared project, process and portrait images (the new pages load them from `../images/`) |
 | `components/` | React / Next.js + Framer Motion components (parallel implementation) |
 | `info.txt` | Contact and project links used across the site |
 | `prd.md` | Product requirements notes |
@@ -39,7 +41,7 @@ No build step — open the HTML files in a browser or serve the folder locally.
 
 ---
 
-## New version (`new/`)
+## Pages
 
 ### Shared across all three pages
 
@@ -49,7 +51,7 @@ No build step — open the HTML files in a browser or serve the folder locally.
 - **Let's talk + footer** (always dark, both themes) — huge white headline "Let's create meaningful experiences together." with the **Let's talk** button pinned on the right; name, role and an "Open to new projects" badge; `/navigate to` and `/find me` link columns; a giant slow-scrolling marquee line (pauses on hover); bottom bar with credit, © year and social icons. Divider lines run the full width of the screen.
 - **Responsive** — tested at desktop, tablet and 375 px phone width with no horizontal scrolling. Motion is reduced for visitors who prefer reduced motion.
 
-### Home page — `new/index.html`
+### Home page — `index.html`
 
 1. **Hero** — the giant speckled name "ONYINYECHI / ALIKOR" inside a cobalt selection frame, the illustrated portrait, a drifting "Onyinyechi" collaborator cursor, a "You 👋" tag that follows the visitor's mouse, a colour-fill swatch, a typed rotating tagline, an auto-cycling **Layers** panel (what I do) and a "Now playing" toggle. Gentle parallax on mouse move.
 2. **Selected Work — "Projects that tell a story."** — five stacked cards that stick below the nav. As each new card slides over, the older ones shrink slightly and lift so their top edges stay visible as a layered deck. Transform-only, eased per frame for smooth scrolling. Cards are the site's light black (`#16151e`) in dark mode and white in light mode, with two-tone titles (project name + grey category), description, role/duration tags and a button.
@@ -59,7 +61,7 @@ No build step — open the HTML files in a browser or serve the folder locally.
 
 BeSafr's "View case study" still opens the internal case-study modal.
 
-### About page — `new/about.html`
+### About page — `about.html`
 
 A calm, editorial page (inspired by stevenatallah.com/about) with no animation:
 
@@ -71,7 +73,7 @@ A calm, editorial page (inspired by stevenatallah.com/about) with no animation:
 - **Get in Touch** — availability line with underlined email and résumé links.
 - Keeps the site nav (About highlighted), the Let's talk footer and light/dark mode; light mode gives the reference's cream look.
 
-### Contact page — `new/contact.html`
+### Contact page — `contact.html`
 
 - Headline "Got a problem worth solving? Let's design it." in a single colour (black in light mode, white in dark mode), availability line and "Open to new projects" badge on the dot-grid canvas.
 - **Contact card** — a "Start here" panel with **View résumé** and **Get to know me** buttons, and rows for **Send an email**, **LinkedIn**, **Behance** and **Copy my email** (copies the address and shows "Copied to clipboard ✓").
@@ -97,7 +99,7 @@ All five projects were completed during the **HNG 2026 Internship** (Product Des
 
 | File | Used in |
 |---|---|
-| `new/image.png` | New hero illustration |
+| `image.png` | Hero illustration |
 | `images/myimage.jpeg` | About page portrait (and the previous About section) |
 | `images/saftyapp.png` | BeSafr card |
 | `images/Edtech.png` | SkillEX card |
@@ -123,9 +125,9 @@ All five projects were completed during the **HNG 2026 Internship** (Product Des
 
 ---
 
-## Previous version (root `index.html`)
+## Previous version (`old/index.html`)
 
-The original single-page portfolio is unchanged at the repository root: a DM Sans / indigo design with the "Hey, I'm Onyinyechi" hero, animated PR[toggle]DUCT headline and drop-in 3D skill pills, an image marquee, About, a bento project grid, a ZeeFrames-style design process with a sticky image panel, an Experience timeline, Contact cards and a footer.
+The original single-page portfolio is kept in `old/index.html` (image paths point to `../images/`): a DM Sans / indigo design with the "Hey, I'm Onyinyechi" hero, animated PR[toggle]DUCT headline and drop-in 3D skill pills, an image marquee, About, a bento project grid, a ZeeFrames-style design process with a sticky image panel, an Experience timeline, Contact cards and a footer.
 
 ---
 
@@ -155,7 +157,7 @@ The `components/` folder contains reusable React components built with Next.js a
 
 ## Local development
 
-Serve the repository root so the new pages can load `../images/`:
+Serve the repository root:
 
 ```bash
 # Python 3
@@ -165,24 +167,28 @@ python -m http.server 8080
 npx serve .
 ```
 
-Then open `http://localhost:8080/new/index.html` (new version) or `http://localhost:8080/` (previous version).
+Then open `http://localhost:8080/` (site) or `http://localhost:8080/old/` (previous version).
+
+## Deployment
+
+The Vercel project is connected to this GitHub repository: every push to `main` redeploys https://my-portfolio-chi-six-38.vercel.app/ automatically.
 
 Opening the files directly also works in most browsers, but a local server avoids file-path quirks.
 
 ---
 
-## Customisation quick guide (new version)
+## Customisation quick guide
 
 | What to change | Where |
 |---|---|
-| Name in the hero | `#heroName` in `new/index.html` |
-| Hero illustration | Replace `new/image.png` |
-| About portrait | Replace `images/myimage.jpeg` (cropping is set by `object-position` on `.ab-photo img` in `new/about.html`) |
-| About text, experience, skills | `.ab-copy` in `new/about.html` |
-| Project cards | `.stk-card` articles in `new/index.html` |
-| Process steps | `.pf-frame` articles in `new/index.html` |
-| Experience roles / achievements | `.xp-item` articles and `.xp-panel` in `new/index.html` |
-| Contact links | `.ct-links` in `new/contact.html` and the `.lt` footer on each page |
+| Name in the hero | `#heroName` in `index.html` |
+| Hero illustration | Replace `image.png` |
+| About portrait | Replace `images/myimage.jpeg` (cropping is set by `object-position` on `.ab-photo img` in `about.html`) |
+| About text, experience, skills | `.ab-copy` in `about.html` |
+| Project cards | `.stk-card` articles in `index.html` |
+| Process steps | `.pf-frame` articles in `index.html` |
+| Experience roles / achievements | `.xp-item` articles and `.xp-panel` in `index.html` |
+| Contact links | `.ct-links` in `contact.html` and the `.lt` footer on each page |
 | Accent colour | Search `#4a63f0` (cobalt) and the `cobalt` Tailwind colours |
 | Fonts | Google Fonts link and Tailwind `fontFamily` config in each page's `<head>` |
 
