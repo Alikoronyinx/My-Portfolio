@@ -7,7 +7,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800;900&family=Manrope:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800;900&family=Manrope:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -752,6 +752,81 @@
       .lt-wrap, .lt-bottom { padding-left: 32px; padding-right: 32px; }
       .lt-meta { grid-template-columns: 1.4fr 1fr 1fr; }
     }
+    /* ══ CONTACT PAGE ══ */
+    .ct { position: relative; isolation: isolate; overflow: hidden; background: var(--bg); }
+    .ct-glow { position: absolute; z-index: -1; left: 70%; top: 18%; width: 70vh; height: 70vh; border-radius: 50%; background: rgba(47,71,214,.2); filter: blur(110px); transform: translate(-50%,-50%); pointer-events: none; }
+    .ct-wrap { max-width: 80rem; margin: 0 auto; padding: 136px 20px clamp(80px, 10vw, 128px); }
+    .ct-kicker { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #8ea0ff; }
+    .ct-h1 { margin-top: 18px; max-width: 16ch; font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif; font-weight: 900; font-size: clamp(38px, 5.2vw, 80px); line-height: .95; letter-spacing: -.05em; color: var(--ink); }
+    .ct-h1 .speckle { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    .ct-lead { margin-top: 26px; max-width: 34rem; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: var(--muted); }
+    .ct-status { margin-top: 22px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); font-size: 12px; font-weight: 600; color: var(--muted); }
+    .ct-status i { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 4px rgba(52,211,153,.18); }
+
+    .ct-card-label { margin-top: clamp(56px, 7vw, 88px); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; color: var(--muted); }
+    .ct-card { display: grid; grid-template-columns: 1fr; overflow: hidden; border-radius: 24px; border: 1px solid var(--line); background: #16151e; box-shadow: 0 40px 80px -40px rgba(0,0,0,.7); }
+    html.light .ct-card { background: #fff; box-shadow: 0 30px 60px -36px rgba(21,20,26,.3); }
+    .ct-start { padding: clamp(28px, 4vw, 52px); display: flex; flex-direction: column; }
+    .ct-h2 { margin-top: 14px; max-width: 16ch; font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif; font-weight: 800; font-size: clamp(32px, 3.6vw, 52px); line-height: 1; letter-spacing: -.04em; color: var(--ink); }
+    .ct-start p { margin-top: 16px; max-width: 32rem; font-size: 1rem; line-height: 1.65; color: var(--muted); }
+    .ct-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .ct-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; border: 1px solid var(--line); font-size: 14px; font-weight: 700; color: var(--ink); text-decoration: none; transition: gap .25s, background .25s, color .25s, border-color .25s, transform .25s; }
+    .ct-btn:hover { gap: 12px; border-color: #4a63f0; transform: translateY(-1px); }
+    .ct-btn-solid { background: #4a63f0; border-color: #4a63f0; color: #fff; box-shadow: 0 6px 20px -6px rgba(74,99,240,.9), inset 0 1px 0 rgba(255,255,255,.25); }
+    .ct-btn-solid:hover { background: #6b80ff; border-color: #6b80ff; }
+
+    .ct-links { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+    .ct-links li + li { border-top: 1px solid var(--line); }
+    .ct-row { width: 100%; display: flex; align-items: center; gap: 16px; padding: 22px clamp(20px, 3vw, 32px); border: 0; background: none; font: inherit; text-align: left; color: var(--ink); text-decoration: none; cursor: pointer; transition: background .25s; }
+    .ct-row:hover { background: var(--soft); }
+    .ct-ico { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 12px; background: rgba(74,99,240,.14); color: #8ea0ff; transition: background .25s, color .25s; }
+    html.light .ct-ico { color: #2f47d6; }
+    .ct-row:hover .ct-ico { background: #4a63f0; color: #fff; }
+    .ct-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .ct-txt b { font-size: 16px; font-weight: 700; }
+    .ct-txt small { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ct-arrow { margin-left: auto; flex: none; color: var(--muted); transition: transform .25s, color .25s; }
+    .ct-row:hover .ct-arrow { color: var(--ink); transform: translate(3px,-3px); }
+    html.light .ct-kicker { color: #2f47d6; }
+
+    @media (min-width: 900px) {
+      .ct-wrap { padding-left: 32px; padding-right: 32px; }
+      .ct-card { grid-template-columns: 1.15fr 1fr; }
+      .ct-links { border-top: 0; border-left: 1px solid var(--line); display: flex; flex-direction: column; }
+      .ct-links li { flex: 1; display: flex; }
+      .ct-row { padding-top: 26px; padding-bottom: 26px; }
+    }
+    /* ══ ABOUT PAGE: quiet editorial layout — pinned portrait, long-form copy ══ */
+    .ab { background: var(--bg); }
+    .ab-wrap { max-width: 920px; margin: 0 auto; padding: 128px 20px clamp(96px, 12vw, 160px); display: grid; grid-template-columns: 1fr; gap: 40px; }
+    .ab-photo { width: min(72%, 320px); }
+    .ab-photo img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 12%; }
+    .ab-copy { min-width: 0; }
+    #about .ab-h1, #about .ab-h2 { font-family: Manrope, system-ui, sans-serif; font-weight: 300; letter-spacing: -.02em; color: var(--ink); }
+    .ab-h1 { font-size: clamp(44px, 5.4vw, 64px); line-height: 1.05; }
+    .ab-h2 { font-size: clamp(28px, 2.8vw, 34px); line-height: 1.15; }
+    .ab-copy p { margin-top: 22px; font-size: 1.0625rem; line-height: 1.75; color: var(--ink); opacity: .86; }
+    .ab-copy p:first-of-type { margin-top: 26px; }
+    .ab-block { margin-top: clamp(56px, 7vw, 80px); }
+
+    .ab-list { list-style: none; margin: 22px 0 0; padding: 0; border-top: 1px solid var(--line); }
+    .ab-list li { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; row-gap: 4px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .ab-list b { font-size: 1.0625rem; font-weight: 500; color: var(--ink); }
+    .ab-list time, .ab-list .ab-when { font-size: .875rem; color: var(--muted); text-align: right; white-space: nowrap; }
+    .ab-list small { grid-column: 1 / -1; font-size: .875rem; color: var(--muted); }
+
+    .ab-skills { margin-top: 22px; font-size: 1rem; line-height: 1.9; color: var(--muted); }
+    .ab-skills span { color: var(--ink); opacity: .86; }
+
+    .ab-link { display: inline-block; margin-top: 16px; font-size: 1.0625rem; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--muted); padding-bottom: 2px; transition: color .2s, border-color .2s; }
+    .ab-link:hover { color: #6b80ff; border-color: #6b80ff; }
+    html.light .ab-link:hover { color: #2f47d6; border-color: #2f47d6; }
+    .ab-links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+
+    @media (min-width: 760px) {
+      .ab-wrap { grid-template-columns: minmax(0, .78fr) minmax(0, 1fr); gap: clamp(36px, 5vw, 64px); padding-left: 32px; padding-right: 32px; align-items: start; }
+      .ab-photo { width: 100%; position: sticky; top: 112px; }
+    }
   </style>
 </head>
 
@@ -808,7 +883,7 @@
       <!-- Mobile menu -->
       <div id="mobileMenu" class="absolute inset-x-0 top-full mt-2 rounded-2xl border border-[color:var(--line)] bg-[color:var(--bg)] p-2 shadow-2xl md:hidden" hidden>
         <a href="index.html#projects" class="block rounded-xl px-4 py-3 text-[15px] font-semibold hover:bg-[color:var(--soft)]">Work</a>
-        <a href="about.html" aria-current="page" class="block rounded-xl px-4 py-3 text-[15px] font-semibold hover:bg-[color:var(--soft)]">About</a>
+        <a href="about.html" class="block rounded-xl px-4 py-3 text-[15px] font-semibold hover:bg-[color:var(--soft)]">About</a>
         <a href="index.html#process" class="block rounded-xl px-4 py-3 text-[15px] font-semibold hover:bg-[color:var(--soft)]">Process</a>
         <a href="contact.html" class="block rounded-xl px-4 py-3 text-[15px] font-semibold hover:bg-[color:var(--soft)]">Contact</a>
         <div class="mt-2 grid grid-cols-2 gap-2 border-t border-[color:var(--line)] pt-3">
@@ -820,100 +895,44 @@
   </header>
 
   <main>
-<section id="about" class="abt">
+    <section id="about" class="ab" aria-labelledby="abTitle">
+      <div class="ab-wrap">
+        <figure class="ab-photo">
+          <img src="../images/myimage.jpeg" alt="Portrait of Onyinyechi Alikor in a navy blazer">
+        </figure>
 
-  <!-- Pinned portrait on the hero's dot-grid canvas: left half photo, right half cobalt dots; the cursor paints between them -->
-  <div class="abt-stage" id="abtStage">
-    <div class="canvas pointer-events-none absolute inset-0 z-0"></div>
-    <div class="abt-glow"></div>
-    <canvas id="abtCanvas" role="img" aria-label="Portrait of Onyinyechi Alikor, half photograph and half drawn in fine cobalt dots"></canvas>
-    <div class="abt-guide" aria-hidden="true"><span>original / dots</span></div>
-    <div class="abt-you" id="abtYou" aria-hidden="true"><span>You 👋</span></div>
+        <div class="ab-copy">
+          <h1 class="ab-h1" id="abTitle">About</h1>
+          <p>I'm a Product Designer who enjoys solving real problems through simple, human-centered design. I got into design because I kept noticing how many digital products frustrate users — and I wanted to understand why, and how to fix it.</p>
+          <p>Through internships, design challenges, and real projects, I've learned to always start with users. I rely on research and feedback to guide my decisions — not guesswork. Good design is the kind you don't have to think about; it just works naturally.</p>
+          <p>Today I design end-to-end digital products across safety, health tech, ed-tech, and event tech. I'm looking to join a product team where I can build useful products that improve people's lives while also helping the business grow.</p>
 
-    <aside class="abt-layers" aria-hidden="true">
-      <header>Layers <span>about.fig</span></header>
-      <ul>
-        <li><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3.5 1v10M8.5 1v10M1 3.5h10M1 8.5h10"/></svg>Portrait.jpg</li>
-        <li><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 1 11 6 6 11 1 6z"/></svg>Stipple</li>
-        <li id="abtBrushRow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 4 4L8 20H4v-4z"/><path d="m13 7 4 4"/></svg>Your brush<span class="hint">move to paint</span></li>
-      </ul>
-    </aside>
-  </div>
-
-  <div class="abt-copy">
-
-    <div class="abt-block">
-      <span class="abt-kicker">About Me</span>
-      <div class="abt-headline">
-        <h2 class="abt-title"><span class="speckle name-sans">Crafting experiences,</span> <span class="speckle name-accent">one pixel at a time.</span></h2>
-        <div class="abt-frame" aria-hidden="true">
-          <span class="handle -left-[5px] -top-[5px]"></span>
-          <span class="handle -right-[5px] -top-[5px]"></span>
-          <span class="handle -bottom-[5px] -left-[5px]"></span>
-          <span class="handle -bottom-[5px] -right-[5px]"></span>
-          <span class="abt-frame-label"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3.5 1v10M8.5 1v10M1 3.5h10M1 8.5h10"/></svg>about / headline</span>
-        </div>
-      </div>
-      <p class="abt-lead">I'm a Product Designer who enjoys solving real problems through <strong>simple, human-centered design.</strong></p>
-    </div>
-
-    <div class="abt-block">
-      <h3 class="abt-h3">Why design</h3>
-      <p class="abt-p">I got into design because I kept noticing how many digital products frustrate users — and I wanted to understand <strong>why,</strong> and how to fix it.</p>
-    </div>
-
-    <div class="abt-block">
-      <h3 class="abt-h3">Users first</h3>
-      <p class="abt-p">Through internships, design challenges, and real projects, I've learned to always start with users. I rely on research and feedback to guide my decisions — <strong>not guesswork.</strong></p>
-      <div class="glass rounded-2xl p-6 mt-8 max-w-[30rem]" style="border-color:rgba(74,99,240,.25)">
-        <div class="flex items-start gap-3">
-          <div class="w-9 h-9 rounded-xl bg-indigo-600/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-            <i data-lucide="lightbulb" class="w-4 h-4 text-indigo-400"></i>
+          <div class="ab-block">
+            <h2 class="ab-h2">Experience</h2>
+            <ul class="ab-list">
+              <li><b>Freelance</b><time>2022 – Present</time><small>Product Designer</small></li>
+              <li><b>Self-directed Learning</b><time>2024 – 2025</time><small>Design Practice — UI challenges, design sprints, community critiques</small></li>
+            </ul>
           </div>
-          <div>
-            <p class="text-sm font-semibold mb-1.5" style="color:var(--text)">Design Philosophy</p>
-            <p class="text-sm leading-relaxed" style="color:var(--muted)">"Good design is the kind you don't have to think about — it just works naturally."</p>
+
+          <div class="ab-block">
+            <h2 class="ab-h2">Skills</h2>
+            <p class="ab-skills"><span>UX Research</span> · <span>Wireframing</span> · <span>User Flows</span> · <span>Prototyping</span> · <span>Design Systems</span> · <span>Usability Testing</span> · <span>Interaction Design</span> · <span>Information Architecture</span> · <span>Design Thinking</span> · <span>Accessibility (WCAG)</span> · <span>Figma</span> · <span>FigJam</span> · <span>HTML</span> · <span>CSS</span></p>
+          </div>
+
+          <div class="ab-block">
+            <h2 class="ab-h2">Get in Touch</h2>
+            <p>Open to internship roles, full-time opportunities, and freelance collaborations. I'd love to hear from you.</p>
+            <div class="ab-links">
+              <a class="ab-link" href="mailto:alikoronyx@gmail.com">alikoronyx@gmail.com</a>
+              <a class="ab-link" href="https://drive.google.com/file/d/1xRXorz7tOf1yr-cbv_f9tqcDHaSBpfkU/view?usp=sharing" target="_blank" rel="noopener noreferrer">View résumé</a>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-
-    <div class="abt-block">
-      <h3 class="abt-h3">What's next</h3>
-      <p class="abt-p">I'm looking to join a product team where I can build useful products that <strong>improve people's lives</strong> while also helping the business grow.</p>
-      <a href="https://drive.google.com/file/d/1xRXorz7tOf1yr-cbv_f9tqcDHaSBpfkU/view?usp=sharing" target="_blank" rel="noopener noreferrer"
-        class="mt-6 inline-flex items-center gap-2 px-5 py-2.5 glass rounded-xl text-sm font-semibold hover:border-indigo-400/50 transition-all"
-        style="color:var(--text)">
-        <i data-lucide="external-link" class="w-4 h-4"></i>View Resume
-      </a>
-    </div>
-
-    <div class="abt-block">
-      <h3 class="abt-h3">Core skills</h3>
-      <div class="flex flex-wrap gap-2.5 mt-5 max-w-[34rem]">
-        <span class="stag text-sm px-4 py-2 rounded-xl">UX Research</span>
-        <span class="stag text-sm px-4 py-2 rounded-xl">Wireframing</span>
-        <span class="stag text-sm px-4 py-2 rounded-xl">User Flows</span>
-        <span class="stag text-sm px-4 py-2 rounded-xl">Prototyping</span>
-        <span class="stag text-sm px-4 py-2 rounded-xl">Design Systems</span>
-        <span class="stag text-sm px-4 py-2 rounded-xl">Usability Testing</span>
-        <span class="stag text-sm px-4 py-2 rounded-xl">Interaction Design</span>
-        <span class="stag text-sm px-4 py-2 rounded-xl">Figma</span>
-        <span class="stag text-sm px-4 py-2 rounded-xl">FigJam</span>
-        <span class="stag text-sm px-4 py-2 rounded-xl">Information Architecture</span>
-        <span class="stag text-sm px-4 py-2 rounded-xl">Design Thinking</span>
-        <span class="stag text-sm px-4 py-2 rounded-xl">Accessibility (WCAG)</span>
-        <span class="stag text-sm px-4 py-2 rounded-xl">HTML</span>
-        <span class="stag text-sm px-4 py-2 rounded-xl">CSS</span>
-      </div>
-    </div>
-
-  </div>
-</section>
+    </section>
   </main>
 
-
-<!-- ═══════════════ LET'S TALK + FOOTER ═══════════════ -->
 <footer class="lt" id="lets-talk">
   <div class="lt-wrap">
     <div class="lt-cta">
@@ -1011,268 +1030,6 @@
       menuIcon.setAttribute('d', 'M4 8h16M4 16h16');
     }));
 
-    lucide.createIcons();
-  // --- About: split portrait (photo | stipple), grain intro, cursor brush that swaps the two ---
-  (function () {
-    var section = document.getElementById('about');
-    var stage = document.getElementById('abtStage');
-    var canvas = document.getElementById('abtCanvas');
-    if (!canvas || !canvas.getContext) return;
-    var ctx = canvas.getContext('2d');
-    var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var root = document.documentElement;
-
-    // Where the face sits in the source photo, so it lands on the split line.
-    var FACE_X = 0.475, SRC_TOP = 30, SRC_SPAN = 860, BS = 2, BRUSH = 70, INTRO_MS = 2600, HEAL_MS = 2600;
-
-    var W = 0, H = 0, dpr = 1, split = 0;
-    var photo = document.createElement('canvas'), pctx = photo.getContext('2d');
-    var stipple = document.createElement('canvas'), sctx = stipple.getContext('2d', { willReadFrequently: true });
-    var layer = document.createElement('canvas'), lctx = layer.getContext('2d');
-    var key = document.createElement('canvas'), kctx = key.getContext('2d', { willReadFrequently: true });
-    var brush = document.createElement('canvas'), bctx = brush.getContext('2d');
-    var noise = document.createElement('canvas'), nctx = noise.getContext('2d');
-    var noiseVals, noiseImg, keyNoise;
-    var introStart = 0, introDone = reduced, lastPaint = -1e9, last = null, queued = false, visible = false, ready = false;
-
-    var img = new Image();
-    img.onload = function () { ready = true; build(); draw(performance.now()); };
-    img.src = '../images/myimage.jpeg';
-
-    var you = document.getElementById('abtYou');
-    var brushRow = document.getElementById('abtBrushRow');
-    function isLight() { return root.classList.contains('light'); }
-
-    function build() {
-      if (!ready) return;
-      var r = stage.getBoundingClientRect();
-      W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      split = Math.round(W / 2);
-      canvas.width = layer.width = photo.width = Math.round(W * dpr);
-      canvas.height = layer.height = photo.height = Math.round(H * dpr);
-      key.width = brush.width = Math.ceil(W / BS); key.height = brush.height = Math.ceil(H / BS);
-      keyNoise = new Uint8Array(key.width * key.height);
-      for (var q = 0; q < keyNoise.length; q++) keyNoise[q] = 1 + Math.random() * 253;
-      buildPhoto(); buildStipple(); buildNoise();
-    }
-
-    function buildPhoto() {
-      var iw = img.naturalWidth, ih = img.naturalHeight;
-      var s = (H * dpr) / SRC_SPAN;
-      var dw = iw * s, dh = ih * s, dx = split * dpr - iw * FACE_X * s, dy = -SRC_TOP * s;
-
-      // The photo floats on the page's dot-grid canvas: feathered sides, fading out toward the bottom.
-      pctx.clearRect(0, 0, photo.width, photo.height);
-      pctx.globalCompositeOperation = 'source-over';
-      pctx.drawImage(img, dx, dy, dw, dh);
-      var m = pctx.createLinearGradient(dx, 0, dx + dw, 0);
-      m.addColorStop(0, 'rgba(0,0,0,0)'); m.addColorStop(0.2, '#000');
-      m.addColorStop(0.8, '#000'); m.addColorStop(1, 'rgba(0,0,0,0)');
-      pctx.globalCompositeOperation = 'destination-in';
-      pctx.fillStyle = m; pctx.fillRect(0, 0, photo.width, photo.height);
-      var v = pctx.createLinearGradient(0, 0, 0, photo.height);
-      v.addColorStop(0, '#000'); v.addColorStop(0.62, '#000'); v.addColorStop(0.97, 'rgba(0,0,0,0)');
-      pctx.fillStyle = v; pctx.fillRect(0, 0, photo.width, photo.height);
-      pctx.globalCompositeOperation = 'source-over';
-    }
-
-    // Stochastic dither at 1 CSS px: cobalt dots on a transparent sheet, so the page canvas shows through.
-    // The backdrop is close in tone to the face, so features get an unsharp boost to stand out.
-    function buildStipple() {
-      if (!W) return;
-      sctx.clearRect(0, 0, W, H);
-      stipple.width = W; stipple.height = H;
-      var small = document.createElement('canvas'); small.width = Math.ceil(W / 12); small.height = Math.ceil(H / 12);
-      small.getContext('2d').drawImage(photo, 0, 0, small.width, small.height);
-      sctx.imageSmoothingEnabled = true;
-      sctx.drawImage(small, 0, 0, W, H);
-      var blur = sctx.getImageData(0, 0, W, H).data;
-      sctx.clearRect(0, 0, W, H);
-      sctx.drawImage(photo, 0, 0, W, H);
-      var d = sctx.getImageData(0, 0, W, H), px = d.data, n = W * H, lum = new Float32Array(n), hist = new Uint32Array(256), counted = 0, i;
-      for (i = 0; i < n; i++) {
-        var j = i * 4;
-        var l = 0.299 * px[j] + 0.587 * px[j + 1] + 0.114 * px[j + 2];
-        var b = 0.299 * blur[j] + 0.587 * blur[j + 1] + 0.114 * blur[j + 2];
-        l = Math.min(255, Math.max(0, l + 1.3 * (l - b)));
-        lum[i] = l;
-        if (px[j + 3] > 200) { hist[l | 0]++; counted++; }
-      }
-      var lo = pct(hist, counted, 0.03), hi = pct(hist, counted, 0.97), span = Math.max(1, hi - lo);
-      // Dark theme: light cobalt dots where the photo is bright. Light theme: deep cobalt dots where it is dark.
-      var light = isLight(), ink = light ? [34, 54, 176] : [142, 160, 255];
-      // The drawing trails off where the text column starts, so copy sits on a near-clean canvas.
-      var fadeFrom = W >= 900 ? W * 0.535 : W, fadeSpan = W * 0.06;
-      for (i = 0; i < n; i++) {
-        var a = px[i * 4 + 3] / 255;
-        var t = Math.min(1, Math.max(0, (lum[i] - lo) / span));
-        var p = light ? Math.pow(Math.max(0, (0.7 - t) / 0.7), 1.5) : Math.pow(Math.max(0, (t - 0.28) / 0.72), 1.25);
-        p *= a;
-        var x = i % W;
-        if (x > fadeFrom) { var f = Math.min(1, (x - fadeFrom) / fadeSpan); p *= 1 - f * f * (3 - 2 * f); }
-        var on = Math.random() < p;
-        px[i * 4] = ink[0]; px[i * 4 + 1] = ink[1]; px[i * 4 + 2] = ink[2]; px[i * 4 + 3] = on ? 255 : 0;
-      }
-      sctx.putImageData(d, 0, 0);
-    }
-
-    function pct(hist, n, q) {
-      var target = n * q, acc = 0;
-      for (var k = 0; k < 256; k++) { acc += hist[k]; if (acc >= target) return k; }
-      return 255;
-    }
-
-    function buildNoise() {
-      if (introDone) return;
-      noise.width = Math.ceil(W / 2); noise.height = Math.ceil(H / 2);
-      noiseImg = nctx.createImageData(noise.width, noise.height);
-      noiseVals = new Float32Array(noise.width * noise.height);
-      for (var i = 0; i < noiseVals.length; i++) noiseVals[i] = Math.random();
-    }
-
-    function ease(t) { return t < 0 ? 0 : t > 1 ? 1 : 1 - Math.pow(1 - t, 3); }
-
-    function stippleThrough(maskCanvas, smooth) {
-      lctx.globalCompositeOperation = 'source-over';
-      lctx.clearRect(0, 0, layer.width, layer.height);
-      lctx.imageSmoothingEnabled = false;
-      lctx.drawImage(stipple, 0, 0, layer.width, layer.height);
-      lctx.globalCompositeOperation = 'destination-in';
-      lctx.imageSmoothingEnabled = smooth;
-      lctx.drawImage(maskCanvas, 0, 0, layer.width, layer.height);
-      ctx.drawImage(layer, 0, 0);
-    }
-
-    function draw(now) {
-      queued = false;
-      if (!ready || !W) return;
-
-      if (!introDone && introStart) {
-        var t = (now - introStart) / INTRO_MS;
-        // Grain sprinkles in until the face has formed, then the photo's colour fills the left half.
-        var a = ease(t / 0.55), ph = ease((t - 0.48) / 0.52);
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        var buf = new Uint32Array(noiseImg.data.buffer);
-        for (var i = 0; i < noiseVals.length; i++) buf[i] = noiseVals[i] < a ? 0xff000000 : 0;
-        nctx.putImageData(noiseImg, 0, 0);
-        stippleThrough(noise, false);
-        if (ph > 0) {
-          ctx.save(); ctx.globalAlpha = ph;
-          ctx.beginPath(); ctx.rect(0, 0, split * dpr, canvas.height); ctx.clip();
-          ctx.drawImage(photo, 0, 0); ctx.restore();
-        }
-        if (t >= 1) { introDone = true; noiseVals = null; }
-        queue();
-        return;
-      }
-      if (!introDone) { ctx.clearRect(0, 0, canvas.width, canvas.height); return; }
-
-      // Brush heals back over time.
-      var idle = now - lastPaint;
-      if (idle > HEAL_MS) bctx.clearRect(0, 0, brush.width, brush.height);
-      else {
-        bctx.globalCompositeOperation = 'destination-out';
-        bctx.fillStyle = 'rgba(0,0,0,.016)'; bctx.fillRect(0, 0, brush.width, brush.height);
-        bctx.globalCompositeOperation = 'source-over';
-      }
-
-      // Stipple shows on the right half, XOR wherever the brush has painted.
-      kctx.globalCompositeOperation = 'source-over';
-      kctx.clearRect(0, 0, key.width, key.height);
-      kctx.fillStyle = '#000'; kctx.fillRect(split / BS, 0, key.width, key.height);
-      kctx.globalCompositeOperation = 'xor';
-      kctx.drawImage(brush, 0, 0);
-
-      // Dither the brush's soft edge into grain, so strokes break up and heal like the print.
-      if (idle <= HEAL_MS) {
-        var kd = kctx.getImageData(0, 0, key.width, key.height), ka = kd.data;
-        for (var k = 0; k < keyNoise.length; k++) ka[k * 4 + 3] = ka[k * 4 + 3] > keyNoise[k] ? 255 : 0;
-        kctx.putImageData(kd, 0, 0);
-      }
-
-      // Photo wherever the key is empty, dots wherever it is set.
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      lctx.globalCompositeOperation = 'source-over';
-      lctx.clearRect(0, 0, layer.width, layer.height);
-      lctx.drawImage(photo, 0, 0);
-      lctx.globalCompositeOperation = 'destination-out';
-      lctx.imageSmoothingEnabled = false;
-      lctx.drawImage(key, 0, 0, layer.width, layer.height);
-      ctx.drawImage(layer, 0, 0);
-      stippleThrough(key, false);
-
-      if (brushRow) brushRow.classList.toggle('is-on', idle < 700);
-      if (visible && idle <= HEAL_MS + 100) queue();
-    }
-
-    function queue() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
-
-    // On desktop the text column sits over the right side, so the brush stays off it to keep copy readable.
-    function textEdge() { return W >= 900 ? W * 0.56 : W; }
-
-    function stamp(x, y) {
-      var r = BRUSH / BS, cx = x / BS, cy = y / BS;
-      var g = bctx.createRadialGradient(cx, cy, 0, cx, cy, r);
-      g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(0.5, 'rgba(0,0,0,.9)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-      bctx.fillStyle = g; bctx.fillRect(cx - r, cy - r, r * 2, r * 2);
-      var edge = textEdge() / BS;
-      if (edge * BS < W) {
-        var fade = bctx.createLinearGradient(edge - 60 / BS, 0, edge, 0);
-        fade.addColorStop(0, 'rgba(0,0,0,0)'); fade.addColorStop(1, '#000');
-        bctx.globalCompositeOperation = 'destination-out';
-        bctx.fillStyle = fade; bctx.fillRect(edge - 60 / BS, 0, brush.width, brush.height);
-        bctx.globalCompositeOperation = 'source-over';
-      }
-    }
-
-    if (!reduced) {
-      section.addEventListener('pointermove', function (e) {
-        if (!introDone || !ready) return;
-        var r = stage.getBoundingClientRect();
-        var x = e.clientX - r.left, y = e.clientY - r.top;
-        if (y < 0 || y > r.height || x > textEdge()) { last = null; return; }
-        var now = performance.now();
-        if (last && now - last.t < 120) {
-          var dx = x - last.x, dy = y - last.y, steps = Math.ceil(Math.hypot(dx, dy) / (BRUSH * 0.3));
-          for (var k = 1; k <= steps; k++) stamp(last.x + dx * k / steps, last.y + dy * k / steps);
-        } else stamp(x, y);
-        last = { x: x, y: y, t: now };
-        lastPaint = now; queue();
-      });
-      section.addEventListener('pointerleave', function () { last = null; });
-    }
-
-    // Visitor tag follows the cursor over the portrait, like on the hero.
-    if (you && matchMedia('(pointer: fine)').matches) {
-      section.addEventListener('pointermove', function (e) {
-        var r = stage.getBoundingClientRect();
-        var x = e.clientX - r.left, y = e.clientY - r.top;
-        var inside = y >= 0 && y <= r.height && x <= textEdge();
-        you.style.opacity = inside ? 1 : 0;
-        if (inside) you.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-      });
-      section.addEventListener('pointerleave', function () { you.style.opacity = 0; });
-    }
-
-    new MutationObserver(function () { if (ready) { buildStipple(); queue(); } })
-      .observe(root, { attributes: true, attributeFilter: ['class'] });
-
-    new IntersectionObserver(function (entries) {
-      visible = entries[0].isIntersecting;
-      if (visible && !introDone && !introStart && ready) introStart = performance.now();
-      if (visible) queue();
-    }, { threshold: 0.25 }).observe(stage);
-
-    // If the image loads after the stage is already on screen, start the intro then.
-    img.addEventListener('load', function () { if (visible && !introDone && !introStart) { introStart = performance.now(); queue(); } });
-
-    var resizeTimer;
-    addEventListener('resize', function () {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(function () { build(); queue(); }, 150);
-    });
-  }());
 
   // --- Dynamic copyright year ---
   document.getElementById('copy-year').textContent = new Date().getFullYear();
