@@ -7,7 +7,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800;900&family=Manrope:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800;900&family=Manrope:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@500&family=Caveat:wght@700&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -603,6 +603,25 @@
       .lt-wrap, .lt-bottom { padding-left: 32px; padding-right: 32px; }
       .lt-meta { grid-template-columns: 1.4fr 1fr 1fr; }
     }
+    /* ══ HERO: "Design Ideas" sticky note ══ */
+    .note {
+      position: relative; width: 11.5rem; padding: 30px 18px 20px; text-align: center;
+      background: linear-gradient(170deg, #fffaf0 0%, #f6eedd 100%);
+      border-radius: 6px 6px 12px 4px; color: #1f2a72;
+      box-shadow: 0 26px 44px -16px rgba(0,0,0,.6), 0 2px 6px rgba(0,0,0,.12);
+      transform: rotate(-5deg); transition: transform .4s cubic-bezier(.2,.8,.2,1);
+    }
+    .note:hover { transform: rotate(-2deg) translateY(-4px); }
+    .note-tape {
+      position: absolute; top: -12px; left: 50%; width: 60px; height: 24px;
+      transform: translateX(-20%) rotate(5deg); background: rgba(244,143,177,.88);
+      clip-path: polygon(3% 0, 97% 0, 100% 20%, 96% 40%, 100% 60%, 96% 80%, 100% 100%, 3% 100%, 0 80%, 4% 60%, 0 40%, 4% 20%);
+      box-shadow: 0 2px 4px rgba(0,0,0,.15);
+    }
+    .note-bulb { display: block; width: 62px; height: 62px; margin: 0 auto 4px; }
+    .note-text { font-family: Caveat, "Segoe Print", "Comic Sans MS", cursive; font-weight: 700; font-size: 40px; line-height: .92; letter-spacing: .01em; color: #1f2a72; }
+    .note-line { display: block; width: 80%; height: 10px; margin: 6px auto 0; }
+    .note-arrow { position: absolute; left: -62px; top: -36px; width: 66px; height: 50px; color: var(--ink); opacity: .75; transform: rotate(6deg); pointer-events: none; }
   </style>
 </head>
 
@@ -722,20 +741,26 @@
         </p>
       </div>
 
-      <!-- Layers panel: what I do -->
-      <aside class="intro-right absolute bottom-[11%] right-[4%] z-30 hidden w-[15rem] [animation-delay:1.2s] lg:block xl:w-[16.5rem]" data-depth="12">
-        <div id="layers" class="overflow-hidden rounded-xl border border-[color:var(--line)] bg-[color:var(--panel)] shadow-[0_30px_60px_-20px_rgba(0,0,0,.6)] backdrop-blur-md">
-          <div class="flex items-center justify-between border-b border-[color:var(--line)] px-4 py-2.5">
-            <span class="text-[13px] font-bold">Layers</span>
-            <span class="font-mono text-[11px] text-[color:var(--muted)]">what-i-do</span>
-          </div>
-          <ul class="space-y-0.5 p-2 text-[13px] font-semibold">
-            <li data-layer class="flex cursor-default items-center gap-2.5 rounded-md px-2.5 py-1.5 transition-colors"><svg class="h-3.5 w-3.5 opacity-70" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3.5 1v10M8.5 1v10M1 3.5h10M1 8.5h10"/></svg>Product Design<svg class="eye ml-auto h-3.5 w-3.5 opacity-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></li>
-            <li data-layer class="flex cursor-default items-center gap-2.5 rounded-md px-2.5 py-1.5 transition-colors"><svg class="h-3.5 w-3.5 opacity-70" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3.5 1v10M8.5 1v10M1 3.5h10M1 8.5h10"/></svg>UX Research<svg class="eye ml-auto h-3.5 w-3.5 opacity-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></li>
-            <li data-layer class="flex cursor-default items-center gap-2.5 rounded-md px-2.5 py-1.5 transition-colors"><svg class="h-3.5 w-3.5 opacity-70" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 1 11 6 6 11 1 6z"/></svg>Design Systems<svg class="eye ml-auto h-3.5 w-3.5 opacity-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></li>
-            <li data-layer class="flex cursor-default items-center gap-2.5 rounded-md px-2.5 py-1.5 transition-colors"><svg class="h-3.5 w-3.5 opacity-70" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3.5 1v10M8.5 1v10M1 3.5h10M1 8.5h10"/></svg>Interaction Design<svg class="eye ml-auto h-3.5 w-3.5 opacity-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></li>
-            <li data-layer class="flex cursor-default items-center gap-2.5 rounded-md px-2.5 py-1.5 transition-colors"><svg class="h-3.5 w-3.5 opacity-70" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 1 11 6 6 11 1 6z"/></svg>Prototyping<svg class="eye ml-auto h-3.5 w-3.5 opacity-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></li>
-          </ul>
+      <!-- What I do: a taped sticky note -->
+      <aside class="intro-right absolute bottom-[12%] right-[5%] z-30 hidden [animation-delay:1.2s] lg:block" data-depth="12" aria-label="Design ideas">
+        <div class="note">
+          <svg class="note-arrow" viewBox="0 0 80 60" aria-hidden="true">
+            <path d="M6 8c16 1 31 9 41 22 4 6 7 12 9 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <path d="M46 42l10 8 3-12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="note-tape" aria-hidden="true"></span>
+          <svg class="note-bulb" viewBox="0 0 64 64" aria-hidden="true">
+            <g fill="none" stroke="#1f2a72" stroke-width="2.6" stroke-linecap="round">
+              <path d="M32 3v6M13 10l4 5M51 10l-4 5M5 25h6M53 25h6"/>
+            </g>
+            <path d="M32 15c-9 0-15 7-15 15 0 6 3 9 6 12 2 2 3 4 3 7h12c0-3 1-5 3-7 3-3 6-6 6-12 0-8-6-15-15-15z" fill="#fcd34d" stroke="#1f2a72" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M27 35c2 3 3 5 5 5s3-2 5-5" fill="none" stroke="#1f2a72" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M26 53h12M27 57h10M29 61h6" fill="none" stroke="#1f2a72" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+          <p class="note-text">Design<br>Ideas</p>
+          <svg class="note-line" viewBox="0 0 120 12" aria-hidden="true">
+            <path d="M4 8c19-4 38-5 57-3 19 2 35 2 55-2" fill="none" stroke="#1f2a72" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
         </div>
       </aside>
 
@@ -1048,22 +1073,6 @@
       }
     }
     typeLoop();
-
-    // Layers panel: auto-select a layer; hovering picks one yourself
-    const layers = [...document.querySelectorAll('[data-layer]')];
-    let active = 0, hovering = false;
-    function selectLayer(i) {
-      layers.forEach((el, j) => {
-        const on = i === j;
-        el.classList.toggle('bg-cobalt-500', on);
-        el.classList.toggle('text-white', on);
-        el.querySelector('.eye').classList.toggle('opacity-0', !on);
-      });
-    }
-    selectLayer(0);
-    layers.forEach((el, i) => el.addEventListener('mouseenter', () => { hovering = true; active = i; selectLayer(i); }));
-    document.getElementById('layers').addEventListener('mouseleave', () => (hovering = false));
-    setInterval(() => { if (!hovering) selectLayer((active = (active + 1) % layers.length)); }, 2200);
 
     // Visitor cursor tag + gentle parallax on the canvas objects
     const you = document.getElementById('youCursor');
